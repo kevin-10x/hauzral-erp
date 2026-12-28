@@ -204,7 +204,7 @@ const people=()=>data.suite.people
 const person=id=>people().find(p=>p.id===id)?.name||'Former member'
 const shortRole=()=>['HR','Marketing','Projects','Support'].includes(data.me.role)
 const localDay=()=>new Date(Date.now()+(['Rwanda','Burundi'].includes(data.company.country)?2:3)*3600000).toISOString().slice(0,10)
-const refs=()=>({owner:people(),customer:data.customers,product:data.products,supplier:records('suppliers'),project:records('projects'),campaign:records('campaigns')})
+const refs=()=>({employee:data.suite.employees||[],owner:people(),customer:data.customers,product:data.products,supplier:records('suppliers'),project:records('projects'),campaign:records('campaigns')})
 const closed=r=>['Resolved','Complete','Finished','Cancelled','Done','Closed','Converted','Invoiced','Received','Rejected','Approved','Archived','Hired','Lost'].includes(r.status)
 const overdue=r=>!closed(r)&&r.date&&r.date<localDay()
 function appOpen(m){
@@ -216,7 +216,7 @@ function appButton(m,title){return '<button class="'+(page===-1&&moduleKey===m?'
 function suiteNavigation(){
  const suite=['apps','today','calendar','reports'].map((m,i)=>appButton(m,['All apps','My work','Calendar','Reports'][i])).join('')
  const group=catalog()[moduleKey]?.group
- const links=Object.keys(catalog()).filter(m=>group?catalog()[m].group===group:['projects','tasks','messages'].includes(m)).map(m=>appButton(m,catalog()[m].name)).join('')
+ const links=Object.keys(catalog()).filter(m=>group?catalog()[m].group===group:['calls','projects','tasks','messages'].includes(m)).map(m=>appButton(m,catalog()[m].name)).join('')
  return '<small>HAUZRAL SUITE</small>'+suite+'<small>'+safe(group?.toUpperCase()||'QUICK ACCESS')+'</small>'+links
 }
 function workHead(name,desc,action=''){
@@ -273,7 +273,7 @@ function reports(){
 }
 function displayField(k,v){
  if(!v&&v!==0)return '—'
- if(['value','budget','cost','price'].includes(k))return money(v)
+ if(['value','budget','cost','price','gross','allowances','pension','tax','other'].includes(k))return money(v)
  if(refs()[k]){const a=refs()[k].find(x=>x.id===v);return a?.title||a?.name||'#'+v}
  return String(v)
 }
@@ -293,6 +293,16 @@ function renderWork(){
  }).join('')+'</div>'
  else h+='<article style="padding-top:1px"><div class=scroll><table><tr><th>'+[c.labels.title,...fields.map(k=>c.labels[k]),'Status',''].join('</th><th>')+'</th></tr>'+result.map(r=>'<tr onclick="'+openAt(m,r.id)+'"><td><b>'+safe(r.title)+'</b><small>'+safe(person(r.creator))+'</small></td>'+fields.map(k=>'<td>'+safe(displayField(k,r[k]))+'</td>').join('')+'<td><span class="'+(closed(r)?'Paid':overdue(r)?'Lost':'')+'">'+safe(r.status)+'</span></td><td><button class=link>Open</button></td></tr>').join('')+'</table></div></article>'
  view.innerHTML=h
+ if(['calls','meetings'].includes(m)&&data.me.role!=='Viewer')view.insertAdjacentHTML('afterbegin','<article><button onclick="launchRoom()">Start browser call</button> '+(m==='calls'?['Queued','Connected','Callback'].map(s=>s+' · '+all.filter(x=>x.status===s).length).join(' &nbsp; '):'Invite one guest')+'</article>')
+}
+async function launchRoom(){
+ const w=window.open('about:blank','_blank')
+ if(!w)return alert('Allow popups for browser calls')
+ w.opener=null
+ try{
+  const x=await api('room',{workspace:slug,revision:data.revision,actor:data.me.id})
+  w.location.replace('/room.html#'+[x.room,x.token,x.invite].join('/'))
+ }catch(e){w.close();alert(e.message)}
 }
 function dialogShell(name,html){
  modal.className='workDialog'
@@ -313,11 +323,11 @@ async function submitWork(m,id,operation,extra={},revision=data.revision){
 function workForm(m,id){
  const c=catalog()[m],r=records(m).find(x=>x.id===id)||{},v=data.revision
  const labels={...c.labels,status:'Status'}
- const keys=c.keys.concat(['hours','leave'].includes(m)||c.statuses.length<2?[]:['status'])
+ const keys=c.keys.concat(['hours','leave','calls','requests','sign','payroll','claims'].includes(m)||c.statuses.length<2?[]:['status'])
  dialogShell((id?'Edit ':'New ')+c.singular,'<form>'+keys.map(k=>{
   const optional=['notes','resolution','campaign'].includes(k)||k==='project'&&m==='tasks'||k==='customer'&&m==='projects'
   const req=optional?'':'required'
-  const choices=(k==='status'?c.statuses.filter(v=>v!=='Hired'):data.suite.choices[k])?.map(s=>[s,s])||refs()[k]?.map(t=>[t.id,t.title||t.name])
+  const choices=(k==='status'?c.statuses.filter(v=>v!=='Hired'):data.suite.choices[k])?.map(s=>[s,s])||refs()[k]?.filter(t=>k!=='owner'||(m==='calls'?t.agent:m!=='sign'||t.id!==data.me.id)).map(t=>[t.id,t.title||t.name])
   let value=r[k]??(k==='owner'?data.me.id:k==='quantity'?1:k==='duration'?30:k==='delay'?1:k==='date'?localDay():['reach','attendees','budget'].includes(k)?0:'')
   if(id&&['cost','budget','value'].includes(k))value/=100
   const type=['date','start','end'].includes(k)?'date':['time','finish'].includes(k)?'time':k==='email'?'email':['quantity','minutes','duration','budget','reach','cost','value','capacity','attendees','delay'].includes(k)?'number':'text'
@@ -327,6 +337,17 @@ function workForm(m,id){
  }).join('')+'<button class=primary>Save '+c.singular+'</button></form>')
  const form=modal.querySelector('form')
  if(m==='sheets'){modal.classList.add('wideDialog');sheetEditor(form)}
+ if(m==='drive'){
+  form.insertAdjacentHTML('afterbegin','<label>Shared file · 64 KiB maximum<input type=file required></label>')
+  form.onsubmit=async e=>{
+   e.preventDefault()
+   const file=form.querySelector('[type=file]').files[0]
+   if(!file.size||file.size>65536)return alert('Choose a file between 1 and 65,536 bytes')
+   const bytes=btoa(Array.from(new Uint8Array(await file.arrayBuffer()),n=>String.fromCharCode(n)).join(''))
+   submitWork(m,id,'save',{fields:{status:'Shared',...Object.fromEntries(new FormData(form)),bytes}},v)
+  }
+  return
+ }
  form.onsubmit=e=>{e.preventDefault();submitWork(m,id,'save',{fields:{status:c.statuses[0],...Object.fromEntries(new FormData(form))}},v)}
 }
 function workDetail(m,id){
@@ -361,6 +382,68 @@ function workDetail(m,id){
   modal.querySelector('.actions').append(btn)
  }
  if(m==='sheets'||m==='slides')modal.classList.add('wideDialog')
+ const panel=modal.querySelector('.actions')
+ function button(label,fn){
+  const b=document.createElement('button')
+  b.textContent=label;b.onclick=fn;panel.append(b)
+ }
+ function choose(list,label,fn){
+  const select=document.createElement('select')
+  select.setAttribute('aria-label',label)
+  for(const x of list)select.add(new Option(x.name,x.id))
+  if(list.length){panel.append(select);button(label,()=>{if(confirm(label+' · '+select.selectedOptions[0].text+'?'))fn(+select.value)})}
+ }
+ const send=(op,extra)=>submitWork(m,id,op,extra,v)
+ if(m==='calls'){
+  const assigned=r.owner===data.me.id||data.me.role==='Administrator'
+  panel.insertAdjacentHTML('beforeend','<a href="tel:'+r.phone.replace(/[^+0-9]/g,'')+'">Dial on device</a>')
+  for(const t of r.history||[])panel.insertAdjacentHTML('beforeend','<p>'+safe(t.ended)+' · '+safe(person(t.agent))+' · '+t.seconds+'s · '+safe(t.outcome)+'</p>')
+  if(['Queued','Callback'].includes(r.status)){
+   if(!r.claimed)act('Claim','claim')
+   if(assigned){
+    choose(people().filter(t=>t.agent),'Assign agent',agent=>send('route',{agent}))
+    act('Log connection','connect')
+   }
+  }
+  if(assigned&&r.status!=='Closed'){
+   const when=document.createElement('input');when.type='datetime-local';when.value=r.time?r.date+'T'+r.time:''
+   const outcome=document.createElement('textarea');outcome.placeholder='Call outcome'
+   panel.append(outcome,when)
+   button('Schedule callback',()=>send('callback',{when:when.value,outcome:outcome.value}))
+   button('Close call',()=>send('close',{outcome:outcome.value}))
+  }
+  if(assigned&&!r.ticket)choose(data.customers,'Create ticket',customer=>send('ticket',{customer}))
+  if(r.ticket)panel.append('Ticket #'+r.ticket)
+ }
+ if(m==='drive')button('Download',()=>{
+  const a=document.createElement('a');a.download=r.title+'.bin';a.href='data:application/octet-stream;base64,'+r.bytes;a.click()
+ })
+ if(m==='sign'&&r.status==='Pending'&&r.owner===data.me.id){
+  button('Acknowledge',()=>{const name=prompt('Type your account name to acknowledge this text');if(name)send('sign',{name})})
+  act('Decline','decline')
+ }
+ if(r.signedBy)panel.append('Signed by '+r.signedBy)
+ if(m==='payroll'){
+  panel.append('Net pay '+money(r.net))
+  if(r.status==='Draft')act('Submit for approval','submitPay')
+ }
+ if(['payroll','claims'].includes(m)&&r.status==='Approved'&&r.creator!==data.me.id&&['Administrator','Accountant'].includes(data.me.role))button('Record payment',()=>{if(confirm('Confirm payment and post expense?'))send('pay')})
+ if(m==='requests'&&r.status==='New')choose(data.customers,'Issue invoice',customer=>send('fulfil',{customer}))
+ if(m==='builder'&&r.status==='Published'){
+  for(const row of r.rows||[])panel.insertAdjacentHTML('beforeend','<p>'+safe(row.values.join(' · '))+'</p>')
+  if(data.me.role!=='Viewer'){
+   const inputs=r.questions.split('\n').map(line=>{
+    const x=document.createElement('input');[x.placeholder,x.type]=line.split(':');panel.append(x);return x
+   })
+   button('Add row',()=>send('append',{values:inputs.map(x=>x.value)}))
+  }
+ }
+ if(m==='sequences'&&r.status==='Ready')for(const t of records('segments').filter(x=>x.topic===r.topic&&x.status==='Opted in')){
+  const link=document.createElement('a');link.textContent='Draft for '+t.title
+  link.href='mailto:'+encodeURIComponent(t.email)+'?subject='+encodeURIComponent(r.title)+'&body='+encodeURIComponent(r.content.replaceAll('{name}',()=>t.title).replaceAll('{email}',()=>t.email))
+  panel.append(link)
+ }
+
  if(r.edit)act('Edit','edit')
  if(['quotes','purchases','contracts','documents','articles','slides','sheets'].includes(m)){
   const print=document.createElement('button');print.textContent='Print / PDF';print.onclick=()=>workPrint(c.singular+' #'+r.id+' · '+r.title,modal.querySelector('dl').innerHTML)

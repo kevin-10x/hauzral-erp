@@ -19,3 +19,8 @@ required = false
 [[cron]]
 path = "/api/jobs/reconcile"
 schedule = "35 * * * *"
+
+[[secret]]
+name="WEBRTC_ICE"
+description="Optional array of WebRTC ICE servers. Use expiring TURN credentials, never a permanent secret."
+required=false

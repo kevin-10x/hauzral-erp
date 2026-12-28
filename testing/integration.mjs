@@ -6,7 +6,7 @@ import * as book from '../lib/book.js'
 import * as pesapal from '../lib/pesapal.js'
 import * as oscu from '../lib/oscu.js'
 const db=new PGlite(),sql=file=>readFileSync(file,'utf8')
-for(const n of ['001','002','003','004'])await db.exec(sql('migrations/'+n+'.sql'))
+for(const n of ['001','002','003','004','005'])await db.exec(sql('migrations/'+n+'.sql'))
 const compile=(file,vars,suffix='')=>new Function(...Object.keys(vars),sql(file).replace(/^import .*$/gm,'').replace(/export default async function/,'return async function').replaceAll('export ','')+suffix)(...Object.values(vars))
 const repo=compile('lib/history.js',{db,...book},';return {state,commit,empty,master,persist}')
 const slug='qa-ke',email='admin@example.com',user={id:'owner',email}
@@ -47,6 +47,7 @@ async function call(action,b={},expected=200){
  assert.equal(code,expected,action+JSON.stringify(result).slice(0,120))
  if(action==='state')state=result
  else await call('state')
+ return result
 }
 const fire=async(track=t,reference=ref)=>{
  let code=200
@@ -54,6 +55,26 @@ const fire=async(track=t,reference=ref)=>{
  return code
 }
 await call('signup',{name:'Admin',country:'Kenya',currency:'KES',company:'Sandbox'})
+const voice=compile('api/voice.js',{db,events:{publish:async()=>{}},config})
+const {room,token,invite}=await call('room')
+const guest=crypto.randomUUID()
+async function signal(op,key,expected=200,extra={}){
+ let status=200,result
+ await voice({method:'POST',headers:{'x-hauzral':'1'},body:{room,token:key,op,...extra}},
+ {setHeader(){},status(n){status=n;return this},json(x){result=x}})
+ assert.equal(status,expected)
+ return result
+}
+await signal('state',invite,403)
+await signal('join',invite,200,{guest})
+await signal('join',invite,403,{guest:crypto.randomUUID()})
+await signal('offer',guest,200,{sdp:'v=0 fake offer'})
+assert.equal((await signal('state',token)).sdp,'v=0 fake offer')
+await signal('answer',token,200,{sdp:'v=0 fake answer'})
+assert.equal((await signal('state',guest)).sdp,'v=0 fake answer')
+await signal('end',token)
+await signal('state',guest,403)
+console.log('Room invitation, signaling and termination passed.')
 await call('product',{name:'Sample',stock:8,price:116,category:'Taxable',rate:16})
 await call('customer',{name:'Buyer',email:'buyer@example.com',phone:'000'})
 const order=()=>call('order',{item:1,qty:1,client:1})

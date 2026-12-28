@@ -1,0 +1,90 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer>
+<title>Hauzral Connect</title>
+<style>
+*{box-sizing:border-box}body{background:#0e2035;color:#f2fafb;font:15px system-ui;margin:0}main{width:min(920px,94vw);margin:auto;padding:30px 0}b{font-size:21px}b i{display:inline-block;background:#118978;padding:5px 11px;border-radius:9px;margin-right:9px}article{background:#192f48;border:1px solid #354a60;border-radius:22px;padding:24px;margin-top:26px}button,input{font:inherit;border-radius:11px;color:white;padding:12px;background:#284661;border:none;margin:4px}button{cursor:pointer}button:disabled{opacity:.5}input{width:min(420px,80%)}#join{background:#07846f}#leave{background:#ac3e46}p{color:#bfd1e5;line-height:1.6}#screen{position:relative;overflow:hidden;border-radius:16px;background:#0e2035;display:grid;place-items:center;min-height:230px}#remote{width:100%;max-height:54vh}#self{position:absolute;right:10px;bottom:10px;width:22%;border-radius:12px}#status{color:#7df0cd}label{display:inline-block;margin:15px}label input{width:auto}#clock{float:right}
+</style>
+<main><b><i>H</i>Hauzral Connect</b><span id=clock></span>
+<article><h2 id=status>Preparing room…</h2><div id=invite hidden><p>Share this single-use guest link privately. It expires after 90 minutes.</p><input id=link readonly><button id=copy>Copy invite</button></div>
+<div id=screen><video autoplay playsinline id=remote></video><video muted autoplay playsinline id=self muted></video></div>
+<label><input id=videoOn type=checkbox> Include video</label><button id=join disabled>Join with microphone</button><button id=mute disabled>Mute</button><button id=cam disabled>Hide video</button><button id=sync>Refresh</button><button id=leave>End call</button>
+<p>Only join people you trust. This call uses peer-to-peer media and can expose network addresses to the other participant. Hauzral does not record media. Both people must grant microphone access. If the connection stalls, use Refresh.</p>
+</article></main>
+<script src="/__hatchable/events.js"></script><script>
+const el=id=>document.getElementById(id)
+const [room,initial,invitation]=location.hash.slice(1).split('/'),host=!!invitation
+history.replaceState(null,'',location.pathname)
+let token=initial,pc,stream,busy=false,ended=false,started,conn
+function statusText(s){el('status').textContent=s}
+function stop(){ended=true;stream?.getTracks().forEach(t=>t.stop());pc?.close();conn?.close?.();document.querySelectorAll('button').forEach(x=>x.disabled=true);el('invite').hidden=true;statusText('Call ended')}
+async function signal(op,fields={}){
+ const r=await fetch('/api/voice',{method:'POST',headers:{'Content-Type':'application/json','X-Hauzral':'1'},body:JSON.stringify({room,token,op,...fields})})
+ if(!r.ok){if(r.status===403)stop();throw Error('Room unavailable or expired')}
+ return r.json()
+}
+async function sendSDP(description){
+ await pc.setLocalDescription(description)
+ if(pc.iceGatheringState!=='complete')await new Promise(done=>{
+ const timer=setTimeout(done,5500)
+ pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete'){clearTimeout(timer);done()}}
+ })
+ await signal('sdp',{sdp:pc.localDescription.sdp})
+}
+async function sync(){
+ if(busy||ended)return
+ busy=true
+ try{
+ const state=await signal('state')
+ if(host&&state.joined)el('invite').hidden=true
+ if(host&&!state.sdp){statusText('Waiting for the guest to join');return}
+ if(!pc){el('join').disabled=false;statusText(host?'Incoming call · Answer when ready':'Ready to join');return}
+ if(!pc.remoteDescription&&state.sdp){
+  await pc.setRemoteDescription({type:host?'offer':'answer',sdp:state.sdp})
+  if(host)await sendSDP(await pc.createAnswer())
+ }
+ }catch(e){statusText(e.message)}finally{busy=false}
+}
+async function ready(){
+ if(host){
+  el('invite').hidden=false;el('link').value=location.origin+location.pathname+'#'+room+'/'+invitation
+  el('copy').onclick=async()=>{el('link').select();await navigator.clipboard.writeText(el('link').value);el('copy').textContent='Copied'}
+ }else{
+  const guest=crypto.randomUUID()
+  await signal('join',{guest});token=guest
+ }
+ if(window.hatchable?.events){
+  conn=hatchable.events.connect({authUrl:'/api/voice?room='+encodeURIComponent(room)})
+  conn.channel('room:'+room).on('*',sync)
+ }
+ await sync()
+}
+el('join').onclick=async()=>{
+ if(pc||ended)return
+ el('join').disabled=true
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true,video:el('videoOn').checked})
+  if(ended){stream.getTracks().forEach(t=>t.stop());return}
+  el('self').srcObject=stream
+  const state=await signal('state')
+  pc=new RTCPeerConnection({iceServers:state.iceServers})
+  pc.ontrack=e=>{el('remote').srcObject=e.streams[0];el('remote').play().catch(()=>{el('remote').controls=true})}
+  pc.onconnectionstatechange=()=>{
+   if(ended)return
+   if(pc.connectionState==='connected'){started??=Date.now();statusText('Connected')}
+   else if(pc.connectionState==='failed')statusText('Media connection failed. Check TURN configuration.')
+   else statusText(pc.connectionState)
+  }
+  stream.getTracks().forEach(t=>pc.addTrack(t,stream))
+  el('mute').disabled=false;el('cam').disabled=!stream.getVideoTracks().length
+  statusText('Connecting…')
+  if(!host){if(!stream.getVideoTracks().length)pc.addTransceiver('video',{direction:'recvonly'});await sendSDP(await pc.createOffer())}
+  await sync()
+ }catch(e){stream?.getTracks().forEach(t=>t.stop());if(!pc&&!ended)el('join').disabled=false;statusText('Could not connect. Check permissions and start a new room if needed.')}
+}
+el('mute').onclick=()=>{const t=stream.getAudioTracks()[0];t.enabled=!t.enabled;el('mute').textContent=t.enabled?'Mute':'Unmute'}
+el('cam').onclick=()=>{const t=stream.getVideoTracks()[0];t.enabled=!t.enabled;el('cam').textContent=t.enabled?'Hide video':'Show video'}
+el('sync').onclick=sync
+el('leave').onclick=()=>{signal('end').catch(()=>{});stop()}
+window.addEventListener('pagehide',()=>{if(!ended){fetch('/api/voice',{method:'POST',headers:{'Content-Type':'application/json','X-Hauzral':'1'},body:JSON.stringify({room,token,op:'end'}),keepalive:true});stop()}})
+setInterval(()=>{if(started&&!ended)el('clock').textContent=new Date(Date.now()-started).toISOString().slice(11,19)},1000)
+ready().catch(e=>statusText(e.message))
+</script></html>

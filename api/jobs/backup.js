@@ -3,6 +3,7 @@ import {snapshot,drill} from 'lib/recovery.js'
 export const methods=['POST']
 export const access='scheduler'
 export default async function(req,res){
+ await db.query("DELETE FROM ht_rooms WHERE expires<now()")
  await db.query("DELETE FROM ht_limits WHERE period<now()-interval '2 days'")
  const pending=' FROM businesses b WHERE NOT EXISTS (SELECT 1 FROM recovery_points r WHERE r.slug=b.slug AND r.revision=b.revision)'
  const {rows}=await db.query('SELECT b.slug,b.revision'+pending+' ORDER BY b.slug LIMIT 12')

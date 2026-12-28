@@ -19,7 +19,7 @@ export default async function(req,res){
  const email=req.user.email?.toLowerCase(),uid=req.user.id,a=req.params.action,b=req.body||{}
  if(req.method!=='POST'||!email||!uid||req.headers['x-hauzral']!=='1'||req.headers['sec-fetch-site']==='cross-site')return res.status(403).json({error:'Sign in required'})
  if(a==='identity')return res.json({email})
- if(JSON.stringify(b).length>6000)return res.status(413).json({error:'Form too large'})
+ if(JSON.stringify(b).length>(a==='work'&&b.module==='drive'?92000:6000))return res.status(413).json({error:'Form too large'})
  const slug=b.slug
  if(typeof slug!=='string'||!/^[a-z0-9-]{3,48}$/.test(slug))return res.status(400).json({error:'Check workspace ID'})
  try{
@@ -52,8 +52,15 @@ export default async function(req,res){
    return res.json(result)
   }
   check(b.revision===row.revision&&b.actor===visible.me.id&&b.workspace===slug,'Workspace changed. Refresh first.')
+  if(a==='room'){
+   check(member.role!=='Viewer'&&await limit('room:'+uid,20,3600),'Room creation unavailable')
+   const room=crypto.randomUUID(),token=crypto.randomUUID(),invite=crypto.randomUUID()
+   const hash=async key=>Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))).toString('hex')
+   await db.query('INSERT INTO ht_rooms(room,host_hash,invitation_hash) VALUES($1,$2,$3)',[room,await hash(token),await hash(invite)])
+   return res.json({room,token,invite})
+  }
   if(a==='work'){
-   if(['invoice','receive'].includes(b.operation)){
+   if(['invoice','receive','fulfil'].includes(b.operation)){
     const hold=await db.query("SELECT seq FROM ht_history WHERE slug=$1 AND kind='orders' AND data ? 'fiscal' AND data->'fiscal'->>'state' NOT IN ('Accepted','Credited') LIMIT 1",[slug])
     check(!hold.rows.length,'Complete pending fiscal updates first')
    }

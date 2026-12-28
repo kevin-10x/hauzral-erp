@@ -6,7 +6,7 @@ import {PGlite} from '@electric-sql/pglite'
 import {readFileSync} from 'node:fs'
 import * as book from '../lib/book.js'
 const db=new PGlite(),sql=file=>readFileSync(file,'utf8')
-for(const n of ['001','002','003','004'])await db.exec(sql('migrations/'+n+'.sql'))
+for(const n of ['001','002','003','004','005'])await db.exec(sql('migrations/'+n+'.sql'))
 const compile=(file,vars,suffix='')=>new Function(...Object.keys(vars),sql(file).replace(/^import .*$/gm,'').replace(/export default async function/,'return async function').replaceAll('export ','')+suffix)(...Object.values(vars))
 const repo=compile('lib/history.js',{db,...book},';return {state,commit,empty,master,persist}')
 const bridge=compile('lib/bridge.js',{db,...work,...book,...repo,...pesapal,...oscu,config:{get:async()=>null}},';return {integrate}')
