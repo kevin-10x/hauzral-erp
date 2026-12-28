@@ -1,0 +1,21 @@
+[auth]
+enabled = true
+providers = ["email"]
+
+[[cron]]
+path = "/api/jobs/backup"
+schedule = "12 * * * *"
+
+[[secret]]
+name = "PESAPAL_SANDBOX"
+description = "Pesapal API 3.0 sandbox JSON for one Kenya test workspace. See SANDBOX.md."
+required = false
+
+[[secret]]
+name = "OSCU_SANDBOX"
+description = "KRA OSCU sandbox device, item mappings and workspace JSON. Test values only."
+required = false
+
+[[cron]]
+path = "/api/jobs/reconcile"
+schedule = "35 * * * *"

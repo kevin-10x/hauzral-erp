@@ -1,0 +1,504 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hauzral ERP</title>
+<style>
+.wideDialog{width:min(920px,94vw)!important}.sheetbox{overflow:auto;max-height:410px}.sheetbox td,.sheetbox th{padding:6px;border:1px solid #e5eaf1;min-width:34px}.sheetbox input{margin:0;width:96px;padding:5px;border:0}.slide{border-radius:16px;background:#13324b;color:white;padding:42px;margin:10px 0;min-height:270px}.slide h2{font-size:32px;margin:25px 0 18px}.slide p{color:white;white-space:pre-wrap;font-size:18px}.slide small{color:#80dfc6}
+
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#172439;font:14px Arial,sans-serif}aside{background:#112339;color:#bdcbdc;width:238px;position:fixed;inset:0 auto 0 0;padding:26px 15px;display:flex;flex-direction:column;overflow:auto}strong{display:flex;align-items:center;color:white;font-size:22px;letter-spacing:-.7px;gap:10px;margin:0 10px 27px}strong svg{color:#59e0c4;width:31px;height:31px;stroke-width:3}svg{width:18px;height:18px;vertical-align:middle;stroke-width:1.8}button,input,select{font:inherit;border:1px solid #dfe5eb;background:white;color:inherit;border-radius:8px;padding:10px 14px}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500}button:hover,tr[onclick]:hover{background:#eef6f6;cursor:pointer}aside button{justify-content:start;gap:13px;background:none;border:none;padding:13px;margin:2px 0}aside button:hover,.active{background:#244258;color:white}.active svg{color:#62e3c7}small{display:block;color:#728096;font-size:12px}aside small{margin:22px 13px 9px;letter-spacing:1.4px;font-size:10px;font-weight:bold;color:#8ca1b9}footer{margin-top:auto;padding:20px 6px 0;border-top:1px solid #304054;display:flex;align-items:center;gap:10px;color:white}footer small{margin:4px 0;letter-spacing:0;font-size:12px;font-weight:400}main{margin-left:238px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:68px;background:white;padding:0 3%;border-bottom:1px solid #e4e9ef}header input{border:none;width:230px}header label{color:#758296}section{padding:28px 3%}h1{font-size:27px;letter-spacing:-.9px;margin:0}h2{font-size:17px;letter-spacing:-.35px;margin:0}p{color:#69788d;margin:7px 0 0}.primary{background:#087f72;color:white;border-color:transparent}.primary:hover{background:#08695f}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:23px 0 18px}article,dialog{background:white;border:1px solid #e1e6ee;border-radius:14px;padding:21px;box-shadow:0 2px 4px #20385604;min-width:0}.metric{color:#57657a;font-weight:500;cursor:pointer}.metric b{display:block;font-size:27px;letter-spacing:-.9px;color:#142337;margin:9px 0}i{font-style:normal;display:inline-grid;place-items:center;background:#daf6ee;color:#078474;border-radius:10px;width:36px;height:36px;font-size:12px;font-weight:bold}.charts{grid-template-columns:1.7fr 1fr;margin:0 0 18px}.link{border:none;padding:4px;color:#087c72;font-size:13px}.plot{width:100%;height:210px;overflow:visible;margin-top:13px}.donut{width:144px;height:144px;border-radius:100%;margin:15px auto;display:grid;place-items:center}.donut div{background:white;border-radius:100%;width:108px;height:108px;display:grid;align-content:center;text-align:center;font-size:23px;gap:3px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:11px;font-size:12px;color:#506178}em{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.scroll{overflow:auto;margin:17px -21px -15px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:13px}td,th{padding:14px 21px;border-top:1px solid #edf0f4}th{background:#f8fafc;color:#66758a;font-weight:500;font-size:12px}td i,footer i{border-radius:50%;margin-right:9px;width:31px;height:31px}span{display:inline-block;padding:5px 10px;border-radius:15px;font-size:12px;background:#edf1ff;color:#495ec1}.Paid,.Won,.Available{background:#dcf7ec;color:#08785c}.Pending,.Low{background:#fff1d9;color:#a56205}.Lost{background:#fee4e4;color:#b43434}dialog{width:430px;color:inherit}dialog::backdrop{background:#10223b66}form label{display:block;margin:16px 0}form input,form select{display:block;width:100%;margin-top:6px}select{font-size:13px;padding:8px}#menu{display:none}
+@media(max-width:1060px){.grid{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.legend{max-width:320px;margin:auto}}
+@media(max-width:780px){aside{display:none;z-index:3}aside.open{display:flex}main{margin:0}#menu{display:flex}header input{width:145px}header time{display:none}article{padding:14px}.scroll{margin:14px -14px -9px}.grid{gap:10px}.metric b{font-size:21px}.metric i{display:none}h1{font-size:22px}.primary{white-space:nowrap}section>.row p{font-size:12px}}
+button[hidden]{display:none!important}body{font-family:Inter,system-ui,sans-serif}#gate{display:grid;min-height:100dvh;place-items:center;background:radial-gradient(ellipse at 0 100%,#11505a,transparent 62%),#102238;padding:20px}#gate article{padding:40px;width:min(410px,90vw);box-shadow:0 30px 65px #00172e55}strong{font-size:19px;margin:0 4px 22px}strong small{font-size:10px;letter-spacing:1px;margin:2px 0;color:#9cb5cd}#gate strong{color:#142d43;margin:0 0 36px}#gate small{color:#347d7a}strong i{font-size:23px;background:#0d9886;color:white;transform:skew(-8deg);border-radius:8px}#gate button{width:100%;margin-top:10px;padding:13px}form label{font-size:13px;font-weight:500}input,select{font-size:14px;padding:11px}aside button{padding:10px}aside small{margin-top:13px}footer{flex-direction:column;align-items:start;gap:1px}footer button{padding:6px}footer small{margin:0 0 6px}article{margin-top:18px}.grid article,#gate article{margin:0}output{display:block;color:#b04a34;margin:12px 0}article b{overflow-wrap:anywhere}td button{padding:6px 10px}td{max-width:300px;white-space:normal;overflow-wrap:anywhere}header{gap:4px}#notice{color:#b04a34}dialog{max-height:92vh}aside{z-index:5}#gate[hidden],main[hidden],aside[hidden]{display:none}header label{display:flex;align-items:center}@media(max-width:550px){header input{width:115px}header button{padding:8px}#gate article{padding:26px}.row{flex-wrap:wrap}}
+.group{margin:28px 0 12px;font-size:15px}.tiles,.reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px}.reports{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.tile{display:flex;justify-content:flex-start;text-align:left;gap:13px;padding:18px;font-size:14px;font-weight:600;border-radius:12px}.tile small,.card small,.agenda small{font-weight:400;margin-top:5px}.tile i{flex-shrink:0;width:40px;height:40px}.tile svg{width:21px;height:21px}
+.board{display:flex;gap:14px;overflow:auto;padding-bottom:18px}.board>div{background:#e9eef4;min-width:230px;flex:1;padding:15px;border-radius:14px}.board>div:nth-child(2n){background:#e4f1ee}.card{width:100%;display:block;text-align:left;padding:16px;margin:13px 0 0;overflow-wrap:anywhere}.card div{font-size:12px;display:flex;align-items:center;justify-content:space-between;margin-top:15px}.tools{margin:22px 0 16px}.chosen{background:#18344d;color:white}.tools button{padding:8px 18px}.empty{text-align:center;padding:55px 20px}.empty svg{width:32px;height:32px;color:#07836f;margin-bottom:12px}.agenda{border:0;border-top:1px solid #ebeff3;width:100%;border-radius:0;text-align:left;justify-content:flex-start;margin-top:10px;overflow-wrap:anywhere}.agenda span{margin-left:auto}.agenda i{flex-shrink:0}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(96px,1fr));margin-top:18px;gap:1px;background:#dde5ed;font-size:12px}.calendar>div,.calendar>b{background:white;padding:8px}.calendar>div{min-height:85px}.calendar .current{background:#d6f6ee}.calendar .muted{background:#f6f8fc;color:#8a9ab1}.calendar button{padding:4px;font-size:11px;width:100%;background:#dce5ff;border:0;display:block;text-align:left;overflow-wrap:anywhere;margin-top:4px}.report{padding:12px 0;border-bottom:1px solid #edf0f3;font-size:13px}.report b{text-align:right}
+.workDialog{width:min(520px,94vw);padding:26px;overflow-wrap:anywhere}.workDialog textarea{display:block;margin:7px 0;width:100%;border:1px solid #dce4eb;border-radius:8px;resize:vertical;padding:12px;font:14px system-ui}.workDialog dt{color:#65758a;font-size:12px}.workDialog dd{margin:3px 0 14px;white-space:pre-wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}
+aside button{flex-shrink:0;padding:9px 12px}aside{scrollbar-width:thin;scrollbar-color:#3e5469 #112339}aside small{margin-top:16px}aside footer{margin-top:22px}aside button.active{background:#1b4e50;color:#c8fff0}aside button.active svg{color:#63e6c0}
+@media(max-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:12px;align-items:start;flex-direction:column;font-size:13px}.tile i{width:34px;height:34px}.agenda{padding:10px 0}.agenda span{max-width:120px}.tools button{padding:9px}.workDialog{padding:18px}}
+</style>
+<div id=gate></div><aside id=side hidden></aside><main hidden id=workspace><header><button id=menu onclick="side.classList.toggle('open')"><!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-menu"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M4 5h16" />  <path d="M4 12h16" />  <path d="M4 19h16" /></svg></button><label><!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-search"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m21 21-4.34-4.34" />  <circle cx="11" cy="11" r="8" /></svg><input id=searchBox type=search placeholder="Search this view"></label><button onclick="refresh()" title="Refresh"><!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-refresh-cw"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />  <path d="M21 3v5h-5" />  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />  <path d="M8 16H3v5" /></svg></button><button onclick="downloadData()"><!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-download"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 15V3" />  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />  <path d="m7 10 5 5 5-5" /></svg> Export</button></header><section><p style="margin:0 0 18px;color:#815514">Sandbox · Use sample records. No live charges or tax submissions.</p><div id=notice></div><div id=view></div></section></main><dialog id=modal></dialog>
+<script>
+const brand='<strong><i>H</i><div>Hauzral ERP<small>BY HAUZRAL TECHNOLOGIES</small></div></strong>'
+const pages=['Dashboard','Customers','Deals','Orders','Inventory','Invoices','Accounting','Team','Activity'],icons=['<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-layout-dashboard"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <rect width="7" height="9" x="3" y="3" rx="1" />  <rect width="7" height="5" x="14" y="3" rx="1" />  <rect width="7" height="9" x="14" y="12" rx="1" />  <rect width="7" height="5" x="3" y="16" rx="1" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-users"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />  <path d="M16 3.128a4 4 0 0 1 0 7.744" />  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />  <circle cx="9" cy="7" r="4" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-handshake"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m11 17 2 2a1 1 0 1 0 3-3" />  <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />  <path d="m21 3 1 11h-2" />  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />  <path d="M3 4h8" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-shopping-cart"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />  <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />  <circle cx="18" cy="20" r="2" />  <circle cx="8" cy="20" r="2" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-package"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />  <path d="M12 22V12" />  <polyline points="3.29 7 12 12 20.71 7" />  <path d="m7.5 4.27 9 5.15" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-receipt-text"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M13 16H8" />  <path d="M14 8H8" />  <path d="M16 12H8" />  <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-book-open"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 5v16" />  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-user-cog"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M10 15H6a4 4 0 0 0-4 4v2" />  <path d="m14.305 16.53.923-.382" />  <path d="m15.228 13.852-.923-.383" />  <path d="m16.852 12.228-.383-.923" />  <path d="m16.852 17.772-.383.924" />  <path d="m19.148 12.228.383-.923" />  <path d="m19.53 18.696-.382-.924" />  <path d="m20.772 13.852.924-.383" />  <path d="m20.772 16.148.924.383" />  <circle cx="18" cy="15" r="3" />  <circle cx="9" cy="7" r="4" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-history"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />  <path d="M3 3v5h5" />  <path d="M12 7v5l4 2" /></svg>']
+const stages=['Lead','Qualified','Proposal','Negotiation','Won','Lost'],colors=['#0b9985','#577ae6','#9b79df','#f6ad51'],now=new Date(),day=d=>d.toLocaleDateString('sv-SE')
+const safe=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:data.company.currency}).format(n/100)
+let data,db,page=0,months=12
+const can=k=>data.rights.includes(k),total=o=>o.price*o.qty,sum=a=>a.reduce((s,o)=>s+total(o),0)
+const countries={Kenya:'KES',Tanzania:'TZS',Uganda:'UGX',Somalia:'SOS',Rwanda:'RWF',Burundi:'BIF'}
+let slug=sessionStorage.htid||''
+async function api(a,body={}){
+ const r=await fetch('/api/'+a,{method:'POST',headers:{'Content-Type':'application/json','X-Hauzral':'1'},body:JSON.stringify({slug,...body})})
+ if(r.status===401||r.redirected){location.assign('/login?next=/');throw Error('Sign in again')}
+ const x=await r.json()
+ if(r.status===403){login(false,x.error);throw Error('Access revoked')}if(!r.ok)throw Error(x.error||'Unavailable')
+ return x
+}
+function login(create=false,error=''){
+ serial++;notice.textContent=''
+ data=db=null;modal.close();modal.innerHTML=view.innerHTML=side.innerHTML='';workspace.hidden=side.hidden=true;gate.hidden=false;page=0;offset=0;searchBox.value=''
+ gate.innerHTML='<article>'+brand+'<span>East Africa · Pilot</span><h1 style="margin-top:18px">'+(create?'Create workspace':'Welcome')+'</h1><p>Use sample data only. Live tax submissions and payment requests are disabled.</p><form>'+(create?'<label>Company name<input name=company required></label><label>Your name<input name=name required></label><div class=row><label>Country<select name=country>'+Object.keys(countries).map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>Base currency<select name=currency>'+[...Object.values(countries),'USD'].map(x=>'<option>'+x+'</option>').join('')+'</select></label></div>':'')+'<label>Workspace ID<input name=slug placeholder="e.g. acme-ke" required minlength=3 maxlength=48></label><output>'+safe(error)+'</output><button class=primary>'+(create?'Create workspace':'Sign in to workspace')+'</button></form><button class=link onclick="login('+!create+')">'+(create?'Open existing workspace':'Create a company workspace')+'</button><button class=link onclick="logout()">Switch email account</button></article>'
+ const f=gate.querySelector('form')
+ if(create)f.elements.country.onchange=()=>f.elements.currency.value=countries[f.elements.country.value]
+ f.onsubmit=async e=>{e.preventDefault();let b=Object.fromEntries(new FormData(f));slug=b.slug=b.slug.trim().toLowerCase()
+ try{if(!/^[a-z0-9-]{3,48}$/.test(slug))throw Error('Use letters, numbers and hyphens.')
+ sessionStorage.htid=slug
+ if(create){sessionStorage.pending=JSON.stringify(b);await api('identity');await api('signup',b);sessionStorage.removeItem('pending')}
+ await refresh()}catch(err){if(!err.message.includes('Sign in again'))sessionStorage.removeItem('pending');f.querySelector('output').textContent=err.message}}
+}
+async function logout(){serial++;sessionStorage.removeItem('pending');sessionStorage.removeItem('htid');moduleKey='';login();try{await window.hatchable.auth.signOut();location.assign('/')}catch{login(false,'Sign-out failed. Retry before leaving this device.')}}
+async function start(){
+ if(!slug&&!sessionStorage.pending){login();return}
+ try{
+ if(sessionStorage.pending){let b=JSON.parse(sessionStorage.pending);slug=b.slug;await api('signup',b);sessionStorage.removeItem('pending');sessionStorage.htid=slug}
+ await refresh()
+ }catch(err){sessionStorage.removeItem('pending');login(false,err.message)}
+}
+let offset=0,serial=0
+function movePage(n){offset=Math.max(0,offset+n);searchBox.value='';refresh()}
+async function refresh(quiet=false){
+const ticket=++serial
+try{let x=await api('state',{offset,known:quiet?data?.revision:undefined,member:data?.me.id});if(ticket!==serial||x.unchanged)return;if(data&&data.me.role!==x.me.role){modal.close();page=0;offset=0}if(data&&(data.company.slug!==x.company.slug||data.me.id!==x.me.id)){modal.close();page=0}data=x;db=[[],x.customers,x.deals,x.orders.filter(o=>!o.void),x.products];gate.hidden=true;gate.innerHTML='';workspace.hidden=side.hidden=false;notice.textContent='';render()}catch(err){notice.textContent=err.message;if(!data&&ticket===serial)login(false,err.message)}}
+function go(n){if(n!==-1)moduleKey='';offset=0;page=n;searchBox.value='';side.classList.remove('open');refresh()}
+searchBox.oninput=()=>{if(data)render()}
+workspace.onclick=e=>{if(!e.target.closest('#menu'))side.classList.remove('open')}
+function render(){
+const lastScroll=side.scrollTop
+let u=data.me
+document.querySelector('button[onclick="downloadData()"]').hidden=!can('user')
+side.innerHTML=brand+'<div style="padding:4px 12px;overflow-wrap:anywhere">'+safe(data.company.name)+'<small style="margin:5px 0">'+safe(data.company.slug)+' · '+data.company.currency+'</small></div>'+pages.map((p,i)=>i===6&&!can('ledger')||i>6&&!can('user')?'':([0,1,3,7].includes(i)?'<small>'+({0:'WORKSPACE',1:'CRM',3:'OPERATIONS',7:'ADMINISTRATION'})[i]+'</small>':'')+'<button class="'+(page===i?'active':'')+'" onclick="go('+i+')">'+icons[i]+p+'</button>').join('')+'<footer>'+safe(u.name)+'<small>'+u.role+'</small><button onclick="logout()"><!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-log-out"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="m16 17 5-5-5-5" />  <path d="M21 12H9" />  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg> Sign out</button></footer>'
+
+const company=side.querySelector('strong+div')
+if(shortRole())side.querySelectorAll(':scope > button,:scope > small').forEach(b=>b.remove())
+company.insertAdjacentHTML('afterend',suiteNavigation())
+side.scrollTop=lastScroll
+if(page===-1||shortRole()){renderWork();return}
+let n=page||3,k=['','customer','deal','order','product','','expense','user'][n]
+view.innerHTML='<div class=row><div><h1>'+pages[page]+'</h1><p>'+[safe(data.company.name)+' · '+data.company.country+' · '+data.company.currency,'Customer directory','Sales opportunities','Orders issue invoices immediately.','Available units and selling prices','Invoices and outstanding balances','General ledger · '+data.company.currency+' · All time','Manage roles and account access','Last 500 events · UTC'][page]+'</p></div>'+(can(k)?'<button class=primary onclick="edit('+n+')"><!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-plus"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M5 12h14" />  <path d="M12 5v14" /></svg> New '+k+'</button>':'')+'</div>'+(page===0?dashboard()+table(3,true):page===6?ledger():table(page))+pager()}
+function pager(){
+ const t=data.totals||{},end=page===8?t.audit:page===6?Math.max(t.journal,t.orders,t.receipts):[3,5].includes(page)?t.orders:0
+ if(!offset&&!(end>50))return ''
+ return '<div class=row style="margin-top:16px"><button onclick="movePage(-50)" '+(offset?'':'disabled')+'>Previous</button><small>Page '+(offset/50+1)+' of '+Math.ceil(end/50)+' · Search current page</small><button onclick="movePage(50)" '+(offset+50<end?'':'disabled')+'>Next</button></div>'
+}
+function grid(title,head,rows){
+let q=searchBox.value.toLowerCase().trim()
+return '<article><h2>'+title+'</h2><div class=scroll><table><tr><th>'+head.split('|').join('</th><th>')+'</th></tr>'+(rows.filter(r=>r.join(' ').replace(/<[^>]+>/g,'').toLowerCase().includes(q)).map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')||'<tr><td colspan=9>No matching records</td></tr>')+'</table></div></article>'}
+function table(n,recent=false){
+let arr=[[],data.customers,data.deals,data.orders,data.products,data.orders,[],data.users,data.audit][n]
+return grid(recent?'Recent orders':pages[n]+' · '+((data.totals||{})[({3:'orders',5:'orders',8:'audit'})[n]]??arr.length),['','Customer|Email|Phone|','Opportunity|Customer|Value|Stage|','Order|Customer|Product|Date|Total|Status','Product|Unit price|Stock|','Invoice|Customer|Amount|Balance|Status|','','Name|Email|Role|Access|','Time|User|Action|Record'][n],arr.slice(0,recent?5:undefined).map((o,i)=>{
+let btn=can(['','customer','deal','','product','','','user'][n])&&!(n===7&&o.id===data.me.id)?'<button onclick="edit('+n+','+i+')">Edit</button>':''
+if(n===1)return [safe(o.name),safe(o.email),safe(o.phone),btn]
+if(n===2)return [safe(o.name),safe(data.customers.find(c=>c.id===o.client).name),money(o.value),'<span>'+o.stage+'</span>',btn]
+if(n===4)return [safe(o.name),money(o.price)+' · '+o.category+' '+o.rate/100+'%',o.stock+(o.stock<10?' <span class=Low>Low</span>':''),btn]
+if(n===7)return [safe(o.name),safe(o.email),o.role,o.active?'Active':'Disabled',btn]
+if(n===8)return [o.stamp,safe(o.actor),o.action,o.record]
+let due=o.void?0:total(o)-o.paid,status=o.void?'Void':!due?'Paid':o.paid?'Partial':'Pending',tag='<span class="'+status+'">'+status+'</span>'
+return n===3?['SO-'+o.id,safe(o.customer),o.qty+' × '+safe(o.product),o.date,money(total(o)),tag]:['INV-'+o.id,safe(o.customer),money(total(o)),money(due),tag,'<button onclick="edit(5,'+i+')">View</button>']}))}
+function taxRegister(){
+ const names={Kenya:'KRA · eTIMS',Uganda:'URA · EFRIS',Tanzania:'TRA · EFD',Somalia:'Ministry of Finance · confirm jurisdiction',Rwanda:'RRA · EBM',Burundi:'OBR · electronic invoicing'}
+ return '<article><h2>'+names[data.company.country]+'</h2><p>Internal tax register · Not filed. Export JSON for reconciliation and sandbox testing.</p></article>'+grid('Sales tax register','Invoice |Date|Category|Rate|Net|Tax|Gross',data.orders.flatMap(o=>[1,...(o.void?[-1]:[])].map(sign=>[(sign<0?'Reversal ':'')+'INV-'+o.id,sign<0?o.reversed:o.date,o.category,o.rate/100+'%',money(sign*o.net),money(sign*o.tax),money(sign*total(o))])))
+}
+function ledger(){
+let balances={'Mobile money':0,'Tax payable':0,'Cash':0,'Receivables':0,'Sales revenue':0,'Operating expenses':0}
+Object.assign(balances,data.stats?.balances||{});let entries=data.journal.map(j=>{return [j.date,safe(j.memo),j.debit,j.credit,money(j.amount),safe(j.actor)]})
+return grid('Sandbox reconciliation · Current page','Invoice|Provider|Payment|eTIMS|Last check',data.orders.filter(o=>o.gateway||o.fiscal).map(o=>['INV-'+o.id,o.gateway?'Pesapal':'—',safe(o.gateway?.state||'—'),safe(o.fiscal?.state||'—'),safe(o.gateway?.checked||'—')]))+taxRegister()+grid('Receipts','Date|Invoice|Method|Reference|Amount',data.receipts.map(r=>[r.date,r.invoice,safe(r.method),safe(r.reference),money(r.amount)]))+'<div class=grid>'+Object.entries(balances).map(([k,v])=>'<article>'+k+'<h2>'+money(['Tax payable','Sales revenue'].includes(k)?-v:v)+'</h2></article>').join('')+'</div>'+grid('Journal entries','Local date|Reference|Debit|Credit|Amount|Posted by',entries)}
+function dashboard(){
+let orders=db[3],paid=orders,open=db[2].filter(o=>stages.indexOf(o.stage)<4),a=0
+let slices=colors.map((c,i)=>{let start=a;a+=100*open.filter(o=>o.stage===stages[i]).length/(open.length||1);return c+' '+start+'% '+a+'%'})
+let dates=Array.from({length:months},(_,i)=>new Date(now.getFullYear(),now.getMonth()-months+1+i,1)),values=dates.map(d=>data.stats?.months?.[day(d).slice(0,7)]||0),max=Math.ceil(Math.max(1,...values)/400000)*400000
+let points=values.map((v,i)=>[52+i*484/(months-1),178-v/max*160]),line='M'+points[0]+points.slice(1).map(([x,y],i)=>{let [u,v]=points[i],m=(x+u)/2;return ' C'+m+' '+v+' '+m+' '+y+' '+x+' '+y}).join('')
+return '<div class=grid>'+['Gross sales','Sales orders','Customers','Open deals'].map((s,i)=>'<article class=metric onclick="go('+[5,3,1,2][i]+')"><div class=row>'+s+'<i style="color:'+colors[i]+';background:'+colors[i]+'20">'+['<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-wallet"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-shopping-bag"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M16 10a4 4 0 0 1-8 0" />  <path d="M3.103 6.034h17.794" />  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-users"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />  <path d="M16 3.128a4 4 0 0 1 0 7.744" />  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />  <circle cx="9" cy="7" r="4" /></svg>','<!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-target"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="12" cy="12" r="10" />  <circle cx="12" cy="12" r="6" />  <circle cx="12" cy="12" r="2" /></svg>'][i]+'</i></div><b>'+[money(data.stats?.sales||0),data.stats?.count||0,db[1].length,open.length][i]+'</b><small>'+['Gross · includes tax',(data.stats?.open||0)+' awaiting payment','Registered companies',money(open.reduce((s,o)=>s+o.value,0))+' in pipeline'][i]+'</small></article>').join('')+'</div><div class="grid charts"><article><div class=row><h2>Gross sales overview</h2><select aria-label="Revenue period" onchange="months=+this.value;render()">'+[12,6,3].map(m=>'<option value='+m+(months===m?' selected':'')+'>Last '+m+' months</option>').join('')+'</select></div><p><em style="background:#0b9985"></em>Invoiced sales</p><svg class=plot viewBox="0 0 560 210" fill="#7a8799" font-size="12"><defs><linearGradient id=g x2="0" y2="1"><stop stop-color="#17b69b" stop-opacity=".27"/><stop offset="1" stop-color="#17b69b" stop-opacity=".01"/></linearGradient></defs>'+[0,1,2,3,4].map(i=>'<path stroke="#e5eaf0" stroke-dasharray="4 4" d="M52 '+(178-i*40)+'H536"/><text y="'+(182-i*40)+'">'+max*i/400000+'k</text>').join('')+'<path fill="url(#g)" d="'+line+'V178H52Z"/><path fill="none" stroke="#069681" stroke-width="3" d="'+line+'"/>'+points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="white" stroke="#069681" stroke-width="2"><title>'+money(values[i])+'</title></circle><text x="'+x+'" y="203" text-anchor="middle">'+dates[i].toLocaleString('en',{month:'short'})+'</text>').join('')+'</svg></article><article><div class=row><h2>Sales pipeline</h2><button class=link onclick="go(2)">View deals <!-- @license lucide-static v1.96.0 - ISC --><svg  class="lucide lucide-arrow-up-right"  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M7 7h10v10" />  <path d="M7 17 17 7" /></svg></button></div><div class=donut style="background:conic-gradient('+(open.length?slices.join(','):'#eee,#eee')+')"><div><b>'+open.length+'</b><small>Open deals</small></div></div><div class=legend>'+colors.map((c,i)=>'<div><em style="background:'+c+'"></em>'+stages[i]+' <b>'+open.filter(o=>o.stage===stages[i]).length+'</b></div>').join('')+'</div></article></div>'}
+function edit(n,i=-1){
+let o=([[],data.customers,data.deals,[],data.products,data.orders,[],data.users][n]||[])[i]||{},a=['','customer','deal','order','product','receipt','expense','user','','password'][n]
+let fields=[[],['name','email','phone'],['name','client','value','stage'],['client','item','qty'],['name','price','stock','category','rate'],['amount','method','reference'],['memo','amount'],['name','email','role','active'],[],['current','password']][n]
+let opts={method:['Cash','M-Pesa','Airtel Money','MTN MoMo','Other mobile money'].map(x=>[x,x]),category:['Taxable','Zero-rated','Exempt','Outside scope'].map(x=>[x,x]),client:data.customers.map(c=>[c.id,c.name]),item:data.products.map(p=>[p.id,p.name+' · '+money(p.price)+' · '+p.stock+' available']),stage:stages.map(s=>[s,s]),role:data.roles.map(s=>[s,s]),active:[[1,'Active'],[0,'Disabled']]}
+let info='',ok=true,due=total(o)-o.paid
+if(n===7)info='<p>Enter the member’s exact sign-in email. Share the workspace ID privately. Members verify their email on first sign-in.</p>'
+if(n===4)info='<p>Confirm rates with your local adviser. Non-taxable categories use 0%.</p>'
+if(n===5){
+info='<p>'+safe(o.customer)+' · '+o.date+'</p><p>'+safe(o.product)+' × '+o.qty+' · '+money(total(o))+'</p><p>Received '+money(o.paid)+' · '+(o.void?'Void':'Due '+money(due))+'</p>'
+info+='<p>'+o.category+' · '+o.rate/100+'% · Tax '+money(o.tax)+'</p><p>Record only independently verified payments. This form does not collect funds.</p>'
+ok=can('receipt')&&due>0&&!o.void&&(!o.gateway||['Failed','Reversed'].includes(o.gateway.state))&&(!o.fiscal||o.fiscal.state==='Accepted')}
+if((n===2||n===3)&&!opts.client.length||n===3&&!opts.item.length){ok=false;info='<p>Add a customer'+(n===3?' and a product':'')+' first.</p>'}
+modal.innerHTML='<form><h2>'+(n===5?'Invoice INV-'+o.id:n===9?'Change password':(i<0?'New ':'Edit ')+a)+'</h2>'+info+(ok?fields.map(k=>{
+let v=k==='rate'?(o.rate||0)/100:k==='amount'&&n===5?due/100:['value','price'].includes(k)&&o.id?o[k]/100:o[k]??(k==='qty'?1:k==='role'?'Viewer':'')
+let type=['qty','stock','amount','value','price'].includes(k)?'number':['password','current'].includes(k)?'password':k==='email'?'email':'text'
+return '<label>'+({client:'Customer',item:'Product',qty:'Quantity',price:'Tax-inclusive unit price',category:'Tax treatment',rate:'Sales tax or VAT (%)',reference:'Provider reference (mobile money)',active:'Access',current:'Current password',password:n===7&&i>=0?'Reset password (optional)':'New password (12+ characters)',amount:n===5?'Payment amount':'Amount'}[k]||k[0].toUpperCase()+k.slice(1))+(opts[k]?'<select name="'+k+'">'+opts[k].map(([id,s])=>'<option value="'+id+'" '+(v===id?'selected':'')+'>'+safe(s)+'</option>').join('')+'</select>':'<input name="'+k+'" value="'+safe(v)+'" type="'+type+'" '+(k==='reference'?'':'required')+' min="0" step="'+(['qty','stock'].includes(k)?1:.01)+'">')+'</label>'}).join(''):'')+'<p id=summary></p><output></output><div class=row><button type=button onclick="modal.close()">Close</button>'+(ok?(n===5&&!o.paid&&!o.fiscal?'<button type=button id=voidBtn>Void invoice</button>':'')+'<button class=primary>'+(n===5?'Record payment':n===3?'Issue invoice':'Save')+'</button>':'')+'</div></form>'
+let f=modal.querySelector('form'),revision=data.revision,nonce=crypto.getRandomValues(new Uint32Array(4)).join('-')
+function product(){return data.products.find(p=>p.id===+f.elements.namedItem('item').value)}
+if(n===7&&i>=0)f.elements.email.readOnly=true
+if(n===3&&ok){f.oninput=()=>summary.textContent='Total '+money(product().price*f.elements.qty.value);f.oninput()}
+async function submit(action){
+let body={...Object.fromEntries(new FormData(f)),id:o.id,revision,workspace:data.company.slug,actor:data.me.id,nonce}
+if(n===3)body.productVersion=product().version
+f.querySelectorAll('button').forEach(b=>b.disabled=true)
+try{await api(action,body);modal.close();offset=0;await refresh()}catch(err){f.querySelector('output').textContent=err.message;f.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+f.onsubmit=e=>{e.preventDefault();if(ok)submit(a)}
+if(f.querySelector('#voidBtn'))f.querySelector('#voidBtn').onclick=()=>{if(confirm('Reverse this invoice and return the stock?'))submit('void')}
+if(n===5){const print=document.createElement('button');print.textContent='Print / PDF';print.onclick=()=>printInvoice(i);modal.append(print)}
+if(n===5&&can('receipt')&&data.company.country==='Kenya'&&data.company.currency==='KES')sandboxControls(o)
+modal.showModal()}
+function sandboxControls(o){
+ const el=document.createElement('article'),rev=data.revision,g=o.gateway,f=o.fiscal
+ modal.append(el)
+ const label=t=>{const p=document.createElement('p');p.textContent=t;el.append(p)}
+ const title=t=>{const h=document.createElement('h2');h.textContent=t;h.style.margin='14px 0 6px';el.append(h)}
+ const out=document.createElement('output')
+ function action(text,a,step,extra=()=>({})){
+  let btn=document.createElement('button');btn.type='button';btn.textContent=text;btn.style.margin='5px 4px 4px 0';el.append(btn)
+  btn.onclick=async()=>{
+   const payload=extra();if(!payload)return
+   if(a==='oscu'&&!confirm('Send this test step to KRA sandbox? Only use fictional data and assigned sandbox identifiers.'))return
+   modal.querySelectorAll('button').forEach(b=>b.disabled=true);out.textContent='Waiting for the sandbox…'
+   try{
+    await api(a,{...payload,step,id:o.id,revision:rev,actor:data.me.id,workspace:data.company.slug})
+    modal.close();await refresh()
+    const idx=data.orders.findIndex(x=>x.id===o.id)
+    if(idx>=0)edit(5,idx)
+   }catch(e){out.textContent=e.message+' Close and refresh before retrying.';modal.querySelectorAll('button').forEach(b=>b.disabled=false)}
+  }
+ }
+ title('Pesapal · Sandbox')
+ if(g){
+  label(g.state+' · '+money(g.amount)+' · '+g.ref)
+  if(g.tracking)label('Tracking '+g.tracking)
+  if(g.confirmation)label(g.method+' · '+g.confirmation)
+  if(g.checked)label('Last check '+g.checked)
+  if(g.state==='Waiting'&&g.link?.startsWith('https://cybqa.pesapal.com/')){
+   const a=document.createElement('a');a.href=g.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open Pesapal test checkout ↗';el.append(a,document.createElement('br'))
+  }
+  if(g.lastError)label('Last status request failed. Check again before accepting another payment.')
+  if(['Starting','Unknown'].includes(g.state))action('Retry same checkout','pesapal','retry')
+  if(can('user')&&['Starting','Unknown'].includes(g.state))action('Recover tracking ID','pesapal','recover',()=>{const tracking=prompt('Tracking ID verified in Pesapal');return tracking?{tracking}:null})
+  if(g.tracking)action('Verify payment','pesapal','verify')
+ }
+ if(!o.void&&o.paid<total(o)&&(!g||['Reversed','Failed'].includes(g.state))){
+  if(can('user')&&!data.ipnId)action('Register IPN','pesapal','register')
+  action('Create test checkout','pesapal','start')
+ }
+ title('KRA eTIMS · OSCU sandbox')
+ if(f){
+  label('Document '+f.number+' · '+f.state+' · '+f.stage+(f.code?' · Code '+f.code:''))
+  if(f.receipt)label('Receipt '+f.receipt.number+' · '+f.receipt.stamp+' · '+f.receipt.signature)
+  if(f.state==='Ready')action('Send '+f.stage,'oscu','continue')
+  if(f.state==='Accepted'&&!o.paid&&!o.void)action('Full credit note','oscu','credit',()=>{const reason=prompt('Enter KRA credit reason 01–06');return reason?{reason}:null})
+  if(['Sending','Unknown','Rejected'].includes(f.state)){label('Hold for reconciliation. Check the device record before taking further action. Attempt '+f.attempt);if(can('user'))action('Resume after KRA review','oscu','resume')}
+ }else if(!o.void){
+  action('Start test invoice','oscu','begin',()=>{
+   const buyer=prompt('Sandbox buyer PIN if applicable, otherwise leave blank','')
+   if(buyer===null)return null
+   const payment=o.paid?prompt('Payment code: 01 cash, 06 mobile money, 07 other',g?.method==='M-Pesa'?'06':'07'):'02'
+   return payment?{buyer,payment}:null
+  })
+ }
+ el.append(out)
+}
+async function downloadData(){
+try{
+const copy=await api('export',{workspace:slug,actor:data.me.id,revision:data.revision})
+let a=document.createElement('a')
+a.href=URL.createObjectURL(new Blob([JSON.stringify(copy,null,2)],{type:'application/json'}));a.download='hauzral-export.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(err){notice.textContent=err.message}}
+setInterval(()=>{if(data&&!modal.open&&!document.hidden&&!searchBox.value)refresh(true)},30000)
+const appArt={sheets:"<svg  class=\"lucide lucide-sheet\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />  <line x1=\"3\" x2=\"21\" y1=\"9\" y2=\"9\" />  <line x1=\"3\" x2=\"21\" y1=\"15\" y2=\"15\" />  <line x1=\"9\" x2=\"9\" y1=\"9\" y2=\"21\" />  <line x1=\"15\" x2=\"15\" y1=\"9\" y2=\"21\" /></svg>",slides:"<svg  class=\"lucide lucide-presentation\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M2 3h20\" />  <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" />  <path d=\"m7 21 5-5 5 5\" /></svg>","apps": "<svg  class=\"lucide lucide-layout-grid\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" />  <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" />  <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" />  <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" /></svg>", "today": "<svg  class=\"lucide lucide-list-checks\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M13 5h8\" />  <path d=\"M13 12h8\" />  <path d=\"M13 19h8\" />  <path d=\"m3 17 2 2 4-4\" />  <path d=\"m3 7 2 2 4-4\" /></svg>", "calendar": "<svg  class=\"lucide lucide-calendar-days\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M8 2v3\" />  <path d=\"M16 2v3\" />  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />  <path d=\"M3 9h18\" />  <path d=\"M8 13h.01\" />  <path d=\"M12 13h.01\" />  <path d=\"M16 13h.01\" />  <path d=\"M8 17h.01\" />  <path d=\"M12 17h.01\" />  <path d=\"M16 17h.01\" /></svg>", "reports": "<svg  class=\"lucide lucide-chart-no-axes-combined\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M12 16v5\" />  <path d=\"M16 14.639V21\" />  <path d=\"M20 10.656V21\" />  <path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" />  <path d=\"M4 18.463V21\" />  <path d=\"M8 14.656V21\" /></svg>", "leads": "<svg  class=\"lucide lucide-contact\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M16 2v2\" />  <path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\" />  <path d=\"M8 2v2\" />  <circle cx=\"12\" cy=\"10\" r=\"3\" />  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /></svg>", "quotes": "<svg  class=\"lucide lucide-file-text\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" />  <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" />  <path d=\"M10 9H8\" />  <path d=\"M16 13H8\" />  <path d=\"M16 17H8\" /></svg>", "campaigns": "<svg  class=\"lucide lucide-megaphone\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" />  <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" />  <path d=\"M8 6v8\" /></svg>", "events": "<svg  class=\"lucide lucide-ticket\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" />  <path d=\"M13 5v2\" />  <path d=\"M13 17v2\" />  <path d=\"M13 11v2\" /></svg>", "appointments": "<svg  class=\"lucide lucide-calendar-check\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M8 2v3\" />  <path d=\"M16 2v3\" />  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />  <path d=\"M3 9h18\" />  <path d=\"m9 15 2 2 4-4\" /></svg>", "tickets": "<svg  class=\"lucide lucide-headphones\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\" /></svg>", "articles": "<svg  class=\"lucide lucide-book-open\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M12 5v16\" />  <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /></svg>", "visits": "<svg  class=\"lucide lucide-map-pin\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />  <circle cx=\"12\" cy=\"10\" r=\"3\" /></svg>", "projects": "<svg  class=\"lucide lucide-briefcase-business\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M12 12h.01\" />  <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" />  <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" />  <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" /></svg>", "tasks": "<svg  class=\"lucide lucide-square-check-big\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344\" />  <path d=\"m9 11 3 3L22 4\" /></svg>", "issues": "<svg  class=\"lucide lucide-bug\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M12 20v-9\" />  <path d=\"M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z\" />  <path d=\"M14.12 3.88 16 2\" />  <path d=\"M21 21a4 4 0 0 0-3.81-4\" />  <path d=\"M21 5a4 4 0 0 1-3.55 3.97\" />  <path d=\"M22 13h-4\" />  <path d=\"M3 21a4 4 0 0 1 3.81-4\" />  <path d=\"M3 5a4 4 0 0 0 3.55 3.97\" />  <path d=\"M6 13H2\" />  <path d=\"m8 2 1.88 1.88\" />  <path d=\"M9 7.13V6a3 3 0 1 1 6 0v1.13\" /></svg>", "hours": "<svg  class=\"lucide lucide-timer\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" />  <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" />  <circle cx=\"12\" cy=\"14\" r=\"8\" /></svg>", "employees": "<svg  class=\"lucide lucide-users-round\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M18 21a8 8 0 0 0-16 0\" />  <circle cx=\"10\" cy=\"8\" r=\"5\" />  <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" /></svg>", "applicants": "<svg  class=\"lucide lucide-user-plus\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />  <circle cx=\"9\" cy=\"7\" r=\"4\" />  <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" />  <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" /></svg>", "leave": "<svg  class=\"lucide lucide-calendar-off\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M16 2v3\" />  <path d=\"m2 2 20 20\" />  <path d=\"M21 9h-5.5\" />  <path d=\"M3 9h6\" />  <path d=\"M3.586 3.586A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.414-.586\" />  <path d=\"M8.656 3H19a2 2 0 0 1 2 2v10.344\" /></svg>", "attendance": "<svg  class=\"lucide lucide-clock\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <circle cx=\"12\" cy=\"12\" r=\"10\" />  <path d=\"M12 6v6l4 2\" /></svg>", "suppliers": "<svg  class=\"lucide lucide-truck\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" />  <path d=\"M15 18H9\" />  <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" />  <circle cx=\"17\" cy=\"18\" r=\"2\" />  <circle cx=\"7\" cy=\"18\" r=\"2\" /></svg>", "purchases": "<svg  class=\"lucide lucide-package-plus\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M12 22V12\" />  <path d=\"M16 17h6\" />  <path d=\"M19 14v6\" />  <path d=\"M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955\" />  <path d=\"M3.29 7 12 12l8.71-5\" />  <path d=\"m7.5 4.27 8.997 5.148\" /></svg>", "assets": "<svg  class=\"lucide lucide-monitor\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" />  <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" />  <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" /></svg>", "contracts": "<svg  class=\"lucide lucide-file-pen-line\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\" />  <path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\" />  <path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\" />  <path d=\"M8 18h1\" /></svg>", "subscriptions": "<svg  class=\"lucide lucide-repeat\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m17 2 4 4-4 4\" />  <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" />  <path d=\"m7 22-4-4 4-4\" />  <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" /></svg>", "documents": "<svg  class=\"lucide lucide-files\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\" />  <path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\" />  <path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\" /></svg>", "messages": "<svg  class=\"lucide lucide-messages-square\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\" />  <path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\" /></svg>", "notes": "<svg  class=\"lucide lucide-notebook-pen\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" />  <path d=\"M2 6h4\" />  <path d=\"M2 10h4\" />  <path d=\"M2 14h4\" />  <path d=\"M2 18h4\" />  <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" /></svg>", "meetings": "<svg  class=\"lucide lucide-video\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\" />  <rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\" /></svg>", "training": "<svg  class=\"lucide lucide-graduation-cap\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" />  <path d=\"M22 10v6\" />  <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" /></svg>", "forms": "<svg  class=\"lucide lucide-clipboard-list\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" />  <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />  <path d=\"M12 11h4\" />  <path d=\"M12 16h4\" />  <path d=\"M8 11h.01\" />  <path d=\"M8 16h.01\" /></svg>", "rules": "<svg  class=\"lucide lucide-workflow\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\" />  <path d=\"M7 11v4a2 2 0 0 0 2 2h4\" />  <rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\" /></svg>", "n0": "<svg  class=\"lucide lucide-layout-dashboard\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" />  <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" />  <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" />  <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /></svg>", "n1": "<svg  class=\"lucide lucide-users\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />  <circle cx=\"9\" cy=\"7\" r=\"4\" /></svg>", "n2": "<svg  class=\"lucide lucide-handshake\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m11 17 2 2a1 1 0 1 0 3-3\" />  <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" />  <path d=\"m21 3 1 11h-2\" />  <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" />  <path d=\"M3 4h8\" /></svg>", "n3": "<svg  class=\"lucide lucide-shopping-cart\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\" />  <path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\" />  <circle cx=\"18\" cy=\"20\" r=\"2\" />  <circle cx=\"8\" cy=\"20\" r=\"2\" /></svg>", "n4": "<svg  class=\"lucide lucide-package\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" />  <path d=\"M12 22V12\" />  <polyline points=\"3.29 7 12 12 20.71 7\" />  <path d=\"m7.5 4.27 9 5.15\" /></svg>", "n5": "<svg  class=\"lucide lucide-receipt-text\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M13 16H8\" />  <path d=\"M14 8H8\" />  <path d=\"M16 12H8\" />  <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" /></svg>", "n6": "<svg  class=\"lucide lucide-book-open\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M12 5v16\" />  <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /></svg>", "n7": "<svg  class=\"lucide lucide-user-cog\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M10 15H6a4 4 0 0 0-4 4v2\" />  <path d=\"m14.305 16.53.923-.382\" />  <path d=\"m15.228 13.852-.923-.383\" />  <path d=\"m16.852 12.228-.383-.923\" />  <path d=\"m16.852 17.772-.383.924\" />  <path d=\"m19.148 12.228.383-.923\" />  <path d=\"m19.53 18.696-.382-.924\" />  <path d=\"m20.772 13.852.924-.383\" />  <path d=\"m20.772 16.148.924.383\" />  <circle cx=\"18\" cy=\"15\" r=\"3\" />  <circle cx=\"9\" cy=\"7\" r=\"4\" /></svg>", "n8": "<svg  class=\"lucide lucide-history\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />  <path d=\"M3 3v5h5\" />  <path d=\"M12 7v5l4 2\" /></svg>"}
+let moduleKey='',filterStatus='',mode='list',monthShift=0
+const catalog=()=>data.suite.catalog
+const records=m=>data.suite.records[m]||[]
+const people=()=>data.suite.people
+const person=id=>people().find(p=>p.id===id)?.name||'Former member'
+const shortRole=()=>['HR','Marketing','Projects','Support'].includes(data.me.role)
+const localDay=()=>new Date(Date.now()+(['Rwanda','Burundi'].includes(data.company.country)?2:3)*3600000).toISOString().slice(0,10)
+const refs=()=>({owner:people(),customer:data.customers,product:data.products,supplier:records('suppliers'),project:records('projects'),campaign:records('campaigns')})
+const closed=r=>['Resolved','Complete','Finished','Cancelled','Done','Closed','Converted','Invoiced','Received','Rejected','Approved','Archived','Hired','Lost'].includes(r.status)
+const overdue=r=>!closed(r)&&r.date&&r.date<localDay()
+function appOpen(m){
+ moduleKey=m;filterStatus='';mode=['tasks','leads','tickets','applicants','issues'].includes(m)?'board':'list';monthShift=0
+ go(-1)
+}
+function icon(m){return appArt[m]||appArt.apps}
+function appButton(m,title){return '<button class="'+(page===-1&&moduleKey===m?'active':'')+'" onclick="appOpen(\''+m+'\')">'+icon(m)+safe(title)+'</button>'}
+function suiteNavigation(){
+ const suite=['apps','today','calendar','reports'].map((m,i)=>appButton(m,['All apps','My work','Calendar','Reports'][i])).join('')
+ const group=catalog()[moduleKey]?.group
+ const links=Object.keys(catalog()).filter(m=>group?catalog()[m].group===group:['projects','tasks','messages'].includes(m)).map(m=>appButton(m,catalog()[m].name)).join('')
+ return '<small>HAUZRAL SUITE</small>'+suite+'<small>'+safe(group?.toUpperCase()||'QUICK ACCESS')+'</small>'+links
+}
+function workHead(name,desc,action=''){
+ return '<div class=row><div><h1>'+safe(name)+'</h1><p>'+safe(desc)+'</p></div>'+action+'</div>'
+}
+function appTile(m,label,count,click){
+ const index=Object.keys(appArt).indexOf(m),color=['#07836f','#4964cd','#ac6325','#9355b0','#257a9d'][Math.abs(index)%5]
+ return '<button class=tile onclick="'+click+'"><i style="color:'+color+';background:'+color+'16">'+icon(m)+'</i><div>'+safe(label)+'<small>'+safe(count)+'</small></div></button>'
+}
+const matches=s=>String(s).toLowerCase().includes(searchBox.value.trim().toLowerCase())
+function launcher(){
+ const groups={},put=(group,tile)=>{groups[group]=(groups[group]||'')+tile}
+ pages.forEach((title,i)=>{
+  if(!shortRole()&&matches(title)&&(i<6||i===6&&can('ledger')||i>=7&&can('user')))put('Business management',appTile('n'+i,title,'Open','go('+i+')'))
+ })
+ for(const [m,c] of Object.entries(catalog()))if(matches(c.name+' '+c.group+' '+c.description))put(c.group,appTile(m,c.name,records(m).length+' records',"appOpen('"+m+"')"))
+ return workHead('All apps',data.company.name+' · '+data.company.country+' · '+data.company.currency,'<button class=primary onclick="appOpen(\'today\')">My work '+icon('today')+'</button>')+(Object.entries(groups).map(([g,tiles])=>'<h2 class=group>'+g+'</h2><div class=tiles>'+tiles+'</div>').join('')||'<article>No matching apps</article>')+suiteSearch()
+}
+function lines(){
+ return ['tasks','issues','tickets','projects','meetings','events','bookings','appointments','visits','quotes','contracts','subscriptions','campaigns','leads','purchases','leave'].flatMap(m=>records(m).map(r=>({m,r,d:r.date||r.start||r.end}))).filter(x=>x.d&&matches(x.r.title+' '+catalog()[x.m].name)).sort((a,b)=>(a.d+(a.r.time||'')).localeCompare(b.d+(b.r.time||'')))
+}
+function openAt(m,id){return "workDetail('"+m+"',"+id+")"}
+function agenda(){
+ const mine=lines().filter(({r})=>!closed(r)&&(r.owner||r.creator)===data.me.id)
+ const approvals=['hours','leave'].flatMap(m=>records(m).filter(r=>r.approve&&matches(r.title)).map(r=>({m,r,d:r.start||r.date})))
+ const block=(t,list)=>'<article><h2>'+t+' · '+list.length+'</h2>'+list.map(({m,r,d})=>'<button class=agenda onclick="'+openAt(m,r.id)+'"><i>'+icon(m)+'</i><div>'+safe(r.title)+'<small>'+catalog()[m].name+' · '+safe(r.status)+'</small></div><span class="'+(d<localDay()?'Lost':'')+'">'+safe(d)+' '+safe(r.time)+'</span></button>').join('')+(!list.length?'<p>Nothing pending</p>':'')+'</article>'
+ return workHead('My work','Assignments and approvals · '+localDay(),catalog().tasks?.create?'<button class=primary onclick="workForm(\'tasks\')" >New task</button>':'')+block('Assigned to me',mine)+block('Needs my review',approvals)
+}
+function calendarView(){
+ const d=new Date(localDay()+'T12:00:00Z');d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+monthShift)
+ const start=(d.getUTCDay()+6)%7,items=lines().filter(x=>x.r.status!=='Cancelled')
+ let out=workHead('Calendar','Company dates and appointments','<button onclick="monthShift=0;render()">Today</button>')+'<article><div class=row><button onclick="monthShift--;render()">←</button><h2>'+d.toLocaleString('en',{month:'long',year:'numeric',timeZone:'UTC'})+'</h2><button onclick="monthShift++;render()">→</button></div><div style="overflow:auto"><div class=calendar>'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(s=>'<b>'+s+'</b>').join('')
+ for(let i=0;i<42;i++){
+  const date=new Date(+d+(i-start)*86400000).toISOString().slice(0,10)
+  out+='<div class="'+(date===localDay()?'current':date.slice(5,7)!==d.toISOString().slice(5,7)?'muted':'')+'">'+Number(date.slice(-2))+items.filter(x=>x.d===date).map(({m,r})=>'<button title="'+safe(catalog()[m].name)+'" onclick="'+openAt(m,r.id)+'">'+safe(r.time)+' '+safe(r.title)+'</button>').join('')+'</div>'
+ }
+ return out+'</div></div></article>'
+}
+function reports(){
+ const sumField=(arr,key)=>arr.reduce((n,r)=>n+(r[key]||0),0)
+ const blocks=[]
+ const report=(title,rows)=>{if(rows.length)blocks.push('<article><h2>'+title+'</h2>'+rows.filter(([k])=>matches(k+' '+title)).map(([k,v])=>'<div class="row report"><div>'+safe(k)+'</div><b>'+safe(v)+'</b></div>').join('')+'</article>')}
+ if(!shortRole())report('Sales',[['Gross sales',money(data.stats.sales||0)],['Open invoices',data.stats.open||0],['Low stock items',data.products.filter(p=>p.stock<10).length],['Won deals',money(sumField(data.deals.filter(x=>x.stage==='Won'),'value'))]])
+ if(can('ledger'))report('Finance',Object.entries(data.stats.balances||{}).map(([k,n])=>[k,money(['Sales revenue','Tax payable'].includes(k)?-n:n)]))
+ report('Workload',people().map(p=>[p.name,records('tasks').filter(r=>r.owner===p.id&&!closed(r)).length+' open tasks']))
+ report('Project progress',records('projects').map(p=>{
+  const t=records('tasks').filter(r=>r.project===p.id)
+  return [p.title,t.filter(closed).length+'/'+t.length+' done · '+(sumField(records('hours').filter(r=>r.project===p.id&&r.status==='Approved'),'minutes')/60).toFixed(1)+' h']
+ }))
+ report('Campaign results',records('campaigns').map(c=>{const leads=records('leads').filter(l=>l.campaign===c.id);return [c.title,leads.length+' leads · '+leads.filter(l=>l.status==='Converted').length+' converted']}))
+ if(records('subscriptions').length)report('Recurring revenue',[['Monthly equivalent',money(Math.round(records('subscriptions').filter(r=>r.status==='Active').reduce((s,r)=>s+r.quantity*r.price/({Monthly:1,Quarterly:3,Yearly:12})[r.cycle],0)))]])
+ for(const m of ['tickets','projects','leave','applicants','purchases','leads','training','issues'])if(records(m).length)report(catalog()[m].name,catalog()[m].statuses.concat([...new Set(records(m).map(r=>r.status))].filter(s=>!catalog()[m].statuses.includes(s))).map(k=>[k,records(m).filter(r=>r.status===k).length]))
+ return workHead('Reports','Calculated from records available to your role')+'<div class=reports>'+blocks.join('')+'</div>'
+}
+function displayField(k,v){
+ if(!v&&v!==0)return '—'
+ if(['value','budget','cost','price'].includes(k))return money(v)
+ if(refs()[k]){const a=refs()[k].find(x=>x.id===v);return a?.title||a?.name||'#'+v}
+ return String(v)
+}
+function renderWork(){
+ if(!data.suite)return
+ const m=moduleKey,c=catalog()[m]
+ if(!c){view.innerHTML=({today:agenda,reports,calendar:calendarView}[m]||launcher)();return}
+ const all=records(m),statuses=[...new Set([...c.statuses,...all.map(x=>x.status)])]
+ const result=all.filter(r=>c.keys.map(k=>displayField(k,r[k])).concat([r.status,person(r.creator)]).some(matches)&&(!filterStatus||filterStatus===r.status)).reverse()
+ const fields=c.keys.filter(k=>!['title','notes','content','resolution','questions'].includes(k)).slice(0,4)
+ let h=workHead(c.name,c.description,c.create?'<button class=primary onclick="workForm(\''+m+'\')" >New '+c.singular+'</button>':'')
+ h+='<div class="row tools"><select aria-label="Status filter" onchange="filterStatus=this.value;render()"><option value="">All statuses ('+all.length+')</option>'+statuses.map(v=>'<option '+(v===filterStatus?'selected':'')+'>'+safe(v)+'</option>').join('')+'</select><div>'+['list','board'].map(v=>'<button class="'+(mode===v?'chosen':'')+'" onclick="mode=\''+v+'\';render()">'+(v==='board'?'Board':'List')+'</button>').join('')+'</div></div>'
+ if(!result.length)h+='<article class=empty>'+icon(m)+'<h2>'+(all.length?'No matches':'No '+c.name.toLowerCase()+' yet')+'</h2><p>'+(all.length?'Change your filters.':c.create?'Use New '+c.singular+' to get started.':'New records will appear here.')+'</p></article>'
+ else if(mode==='board')h+='<div class=board>'+statuses.filter(s=>!filterStatus||s===filterStatus).map(s=>{
+  const rows=result.filter(r=>r.status===s)
+  return '<div><div class=row><b>'+s+'</b><span>'+rows.length+'</span></div>'+rows.map(r=>'<button class=card onclick="'+openAt(m,r.id)+'"><b>'+safe(r.title)+'</b><small>'+safe(person(r.owner||r.creator))+'</small><div>'+safe(r.priority||r.topic||'')+' <span class="'+(overdue(r)?'Lost':'Paid')+'">'+safe(r.date||r.start||'#'+r.id)+'</span></div></button>').join('')+'</div>'
+ }).join('')+'</div>'
+ else h+='<article style="padding-top:1px"><div class=scroll><table><tr><th>'+[c.labels.title,...fields.map(k=>c.labels[k]),'Status',''].join('</th><th>')+'</th></tr>'+result.map(r=>'<tr onclick="'+openAt(m,r.id)+'"><td><b>'+safe(r.title)+'</b><small>'+safe(person(r.creator))+'</small></td>'+fields.map(k=>'<td>'+safe(displayField(k,r[k]))+'</td>').join('')+'<td><span class="'+(closed(r)?'Paid':overdue(r)?'Lost':'')+'">'+safe(r.status)+'</span></td><td><button class=link>Open</button></td></tr>').join('')+'</table></div></article>'
+ view.innerHTML=h
+}
+function dialogShell(name,html){
+ modal.className='workDialog'
+ modal.innerHTML='<div class=row><h2>'+safe(name)+'</h2><button aria-label="Close" onclick="modal.close()">×</button></div>'+html+'<output></output>'
+ modal.onclose=()=>{modal.className=''}
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+async function submitWork(m,id,operation,extra={},revision=data.revision){
+ const out=modal.querySelector('output')
+ modal.querySelectorAll('button').forEach(b=>b.disabled=true)
+ try{
+  await api('work',{slug,workspace:slug,actor:data.me.id,revision,module:m,id,operation,...extra})
+  modal.close();filterStatus='';searchBox.value='';await refresh()
+  notice.textContent=({invoice:'Invoice issued. Find it in Invoices.',convert:'Customer created.',receive:'Inventory updated.',hire:'Employee added.'})[operation]||''
+ }catch(e){out.textContent=e.message;modal.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+function workForm(m,id){
+ const c=catalog()[m],r=records(m).find(x=>x.id===id)||{},v=data.revision
+ const labels={...c.labels,status:'Status'}
+ const keys=c.keys.concat(['hours','leave'].includes(m)||c.statuses.length<2?[]:['status'])
+ dialogShell((id?'Edit ':'New ')+c.singular,'<form>'+keys.map(k=>{
+  const optional=['notes','resolution','campaign'].includes(k)||k==='project'&&m==='tasks'||k==='customer'&&m==='projects'
+  const req=optional?'':'required'
+  const choices=(k==='status'?c.statuses.filter(v=>v!=='Hired'):data.suite.choices[k])?.map(s=>[s,s])||refs()[k]?.map(t=>[t.id,t.title||t.name])
+  let value=r[k]??(k==='owner'?data.me.id:k==='quantity'?1:k==='duration'?30:k==='delay'?1:k==='date'?localDay():['reach','attendees','budget'].includes(k)?0:'')
+  if(id&&['cost','budget','value'].includes(k))value/=100
+  const type=['date','start','end'].includes(k)?'date':['time','finish'].includes(k)?'time':k==='email'?'email':['quantity','minutes','duration','budget','reach','cost','value','capacity','attendees','delay'].includes(k)?'number':'text'
+  const attr='name="'+k+'" '+req
+  let control=choices?'<select '+attr+'>'+(optional?'<option value="">None</option>':choices.length?'':'<option value="">Add '+safe(k)+' first</option>')+choices.map(([x,l])=>'<option value="'+safe(x)+'" '+(x===value?'selected':'')+'>'+safe(l)+'</option>').join('')+'</select>':['notes','content','questions','resolution'].includes(k)?'<textarea maxlength=3500 '+attr+' rows="'+(k==='content'?9:3)+'">'+safe(value)+'</textarea>':'<input '+attr+' type="'+type+'" '+(type==='number'?'min="0" step="'+(['cost','budget','value'].includes(k)?'0.01':'1')+'"':'maxlength="160"')+' value="'+safe(value)+'">'
+  return '<label>'+safe(labels[k])+(optional?' (optional)':'')+control+'</label>'
+ }).join('')+'<button class=primary>Save '+c.singular+'</button></form>')
+ const form=modal.querySelector('form')
+ if(m==='sheets'){modal.classList.add('wideDialog');sheetEditor(form)}
+ form.onsubmit=e=>{e.preventDefault();submitWork(m,id,'save',{fields:{status:c.statuses[0],...Object.fromEntries(new FormData(form))}},v)}
+}
+function workDetail(m,id){
+ const c=catalog()[m],r=records(m).find(x=>x.id===id),v=data.revision
+ if(!r)return
+ let html='<p>'+safe(c.name)+' · #'+id+' · '+safe(r.status)+'</p><p>Created by '+safe(person(r.creator))+'</p><dl>'
+ for(const k of c.keys.slice(1))if(r[k]!==''&&r[k]!=null&&!(k==='content'&&['slides','sheets'].includes(m)))html+='<dt>'+safe(c.labels[k])+'</dt><dd>'+safe(displayField(k,r[k]))+'</dd>'
+ if(m==='sheets')html+='<div class=sheetbox>'+sheetDisplay(r.content)+'</div>'
+ if(m==='slides')html+=slidesHtml(r.content)
+ if(r.quantity)html+='<dt>Total</dt><dd>'+money(r.quantity*r.price)+'</dd>'
+ if(r.invoice)html+='<dt>Latest invoice</dt><dd>INV-'+r.invoice+'</dd>'
+ if(r.reviewer)html+='<dt>Reviewed by</dt><dd>'+safe(person(r.reviewer))+'</dd>'
+ if(r.versions)html+='<details><summary>Previous versions ('+r.versions.length+')</summary>'+r.versions.map(t=>'<dt>'+safe(t.at)+'</dt><dd>'+safe(t.content)+'</dd>').join('')+'</details>'
+ if(r.completed)html+='<dt>Completed by</dt><dd>'+r.completed.map(x=>safe(person(x))).join(', ')+'</dd>'
+ html+='</dl><div class=actions></div>'
+ if(m==='forms'){
+  if(r.status==='Open'&&!r.answered)html+='<form>'+r.questions.split('\n').map(q=>'<label>'+safe(q)+'<input required name=answer maxlength=500></label>').join('')+'<button>Submit response</button></form>'
+  if(r.answered)html+='<p>Response recorded</p>'
+  if(r.responses)html+=r.responses.map(t=>'<article>'+safe(person(t.user))+t.answers.map((a,i)=>'<p>'+safe(r.questions.split('\n')[i])+' · '+safe(a)+'</p>').join('')+'</article>').join('')
+ }
+ if(m==='projects')html+='<h3>Linked tasks</h3>'+records('tasks').filter(t=>t.project===id).map(t=>'<button class=agenda onclick="'+openAt('tasks',t.id)+'">'+safe(t.title)+'<span>'+safe(t.status)+'</span></button>').join('')
+ if(['tickets','tasks','messages','projects','issues','documents'].includes(m)){
+  html+='<h3>Discussion</h3>'+(r.replies||[]).map(t=>'<p><b>'+safe(person(t.user))+'</b> · '+safe(t.text)+'</p>').join('')
+  if(data.me.role!=='Viewer')html+='<form><label>Comment<textarea maxlength=1500 required name=text></textarea></label><button>Post comment</button></form>'
+ }
+ dialogShell(r.title,html)
+ function act(title,op){
+  const btn=document.createElement('button');btn.textContent=title;btn.className='primary'
+  btn.onclick=()=>{if(op==='edit')return workForm(m,id)
+   if(['invoice','receive','hire','convert','approve','reject'].includes(op)&&!confirm(title+' · '+r.title+'?'))return
+   submitWork(m,id,op,{},v)}
+  modal.querySelector('.actions').append(btn)
+ }
+ if(m==='sheets'||m==='slides')modal.classList.add('wideDialog')
+ if(r.edit)act('Edit','edit')
+ if(['quotes','purchases','contracts','documents','articles','slides','sheets'].includes(m)){
+  const print=document.createElement('button');print.textContent='Print / PDF';print.onclick=()=>workPrint(c.singular+' #'+r.id+' · '+r.title,modal.querySelector('dl').innerHTML)
+  modal.querySelector('.actions').append(print)
+ }
+ if(r.approve){act('Approve','approve');act('Reject','reject')}
+ if(m==='training'&&r.status==='Published'&&!r.completed?.includes(data.me.id))act('Mark complete','complete')
+ if(r.edit){
+  if(m==='leads'&&r.status==='Qualified')act('Convert to customer','convert')
+  if(m==='purchases'&&r.status==='Ordered')act('Receive stock','receive')
+  if(m==='quotes'&&r.status==='Accepted'||m==='subscriptions'&&r.status==='Active'&&r.date<=localDay())act('Issue invoice','invoice')
+  if(m==='applicants'&&r.status==='Offer')act('Hire','hire')
+ }
+ const f=modal.querySelector('form')
+ if(f)f.onsubmit=e=>{e.preventDefault();const values=new FormData(f);submitWork(m,id,m==='forms'?'answer':'reply',m==='forms'?{answers:values.getAll('answer')}:{text:values.get('text')},v)}
+}
+
+function sheetDisplay(content){
+ const grid=content.split('\n').map(line=>line.split('\t'))
+ const output=document.createElement('table')
+ const evalCell=(row,col,stack=new Set())=>{
+  if(--budget<0)throw Error()
+  const key=row+':'+col
+  if(stack.has(key)||stack.size>50)throw Error()
+  if(!grid[row]||grid[row][col]===undefined)return ''
+  const value=grid[row][col]
+  if(!value.startsWith('='))return value
+  const next=new Set([...stack,key])
+  const num=(r,c)=>{
+   const n=Number(evalCell(r,c,next));if(!Number.isFinite(n))throw Error();return n
+  }
+  let spec=value.toUpperCase().replace(/\s+/g,'').slice(1)
+  const at=letter=>letter.charCodeAt(0)-65
+  const m=spec.match(/^(SUM|AVERAGE|MIN|MAX)\(([A-H])(\d+):([A-H])(\d+)\)$/)
+  let n
+  if(m){
+   if(+m[3]<1||+m[5]>25||+m[3]>+m[5]||at(m[2])>at(m[4]))throw Error()
+   const values=[]
+   for(let y=+m[3]-1;y<+m[5];y++)for(let x=at(m[2]);x<=at(m[4]);x++)if(grid[y]?.[x])values.push(num(y,x))
+   const sum=values.reduce((a,b)=>a+b,0)
+   n=m[1]==='SUM'?sum:m[1]==='AVERAGE'?sum/values.length:m[1]==='MIN'?Math.min(...values):Math.max(...values)
+  }else{
+   const op=spec.match(/^([A-H]\d+|-?\d+\.?\d*)([+*\/-])([A-H]\d+|-?\d+\.?\d*)$/)
+   if(!op)throw Error()
+   const part=v=>/^[A-H]/.test(v)?num(Number(v.slice(1))-1,at(v[0])):Number(v)
+   const a=part(op[1]),b=part(op[3]);n=({'+':a+b,'-':a-b,'*':a*b,'/':a/b})[op[2]]
+  }
+  if(!Number.isFinite(n))throw Error()
+  return String(Number(n.toFixed(8)))
+ }
+ let budget=30000
+ const original=evalCell
+ const rows=grid.map((line,y)=>line.map((v,x)=>{try{return original(y,x)}catch{return '#ERROR'}}))
+ output.innerHTML='<tr><th></th>'+Array.from({length:Math.max(...grid.map(r=>r.length))},(_,i)=>'<th>'+String.fromCharCode(65+i)+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr><td>'+Number(i+1)+'</td>'+r.map(x=>'<td>'+safe(x)+'</td>').join('')+'</tr>').join('')
+ return output.outerHTML
+}
+function sheetEditor(f){
+ const input=f.elements.content
+ input.closest('label').hidden=true
+ const el=document.createElement('div')
+ el.innerHTML='<p>Enter values or formulas such as =A1*B1 and =SUM(C1:C10). Paste tab-separated cells from a spreadsheet.</p><div class=sheetbox><table><tr><th></th>'+Array.from('ABCDEFGH',l=>'<th>'+l+'</th>').join('')+'</tr>'+Array.from({length:25},(_,y)=>'<tr><th>'+(y+1)+'</th>'+Array.from({length:8},(_,x)=>'<td><input aria-label="'+String.fromCharCode(65+x)+(y+1)+'" maxlength=100></td>').join('')+'</tr>').join('')+'</table></div>'
+ f.insertBefore(el,input.closest('label'))
+ const cells=Array.from(el.querySelectorAll('input'))
+ function put(text,i){
+  text.replaceAll('\r','').split('\n').forEach((line,y)=>line.split('\t').forEach((v,x)=>{if(i%8+x<8&&i+8*y+x<cells.length)cells[i+8*y+x].value=v.slice(0,100)}))
+ }
+ put(input.value,0)
+ function sync(){
+  input.value=Array.from({length:25},(_,y)=>cells.slice(8*y,8*y+8).map(c=>c.value).join('\t').replace(/\t+$/,'')).join('\n').replace(/\n+$/,'')
+  cells[0].setCustomValidity(input.value.trim()&&input.value.length<=3500?'':'Enter at least one cell. Limit 3,500 characters.')
+ }
+ input.required=false;sync()
+ el.oninput=sync
+ el.onpaste=e=>{e.preventDefault();put(e.clipboardData.getData('text/plain'),cells.indexOf(e.target));sync()}
+}
+function workPrint(title,html){
+ const win=window.open('','_blank')
+ if(!win)return
+ win.document.title=title
+ win.document.body.innerHTML='<style>body{font:16px/1.6 system-ui;color:#16314a;padding:5%}dd{white-space:pre-wrap;margin:4px 0 18px}dt{color:#4b717a}table{border-collapse:collapse}td,th{padding:6px;border:1px solid #ccd}section{break-after:page}section:last-child{break-after:auto}p{white-space:pre-wrap}</style><b>Hauzral ERP · '+safe(data.company.name)+'</b><h1>'+safe(title)+'</h1>'+html
+ win.print()
+}
+function slidesHtml(text){return text.split(/\n---\n/).map((line,i)=>'<section class=slide><small>HAUZRAL ERP &nbsp; / &nbsp; '+(i+1)+'</small><h2>'+safe(line.split('\n')[0])+'</h2><p>'+safe(line.split('\n').slice(1).join('\n'))+'</p></section>').join('')}
+function printInvoice(i){
+ const o=data.orders[i]
+ workPrint('Invoice INV-'+o.id,'<p>Sandbox copy · Not a fiscal receipt</p><h2>'+safe(o.customer)+'</h2><p>'+o.date+'</p><table><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Tax</th><th>Total</th></tr><tr><td>'+safe(o.product)+'</td><td>'+o.qty+'</td><td>'+money(o.price)+'</td><td>'+money(o.tax)+'</td><td>'+money(total(o))+'</td></tr></table><p>Paid '+money(o.paid)+'</p><h2>'+(o.void?'Void':'Due '+money(total(o)-o.paid))+'</h2>')
+}
+function suiteSearch(){
+ const q=searchBox.value.trim(),hits=[]
+ const add=(name,desc,fn)=>{if(q&&matches(name+' '+desc)&&hits.length<100)hits.push('<button class=agenda onclick="'+fn+'"><div>'+safe(name)+'<small>'+safe(desc)+'</small></div></button>')}
+ for(const [m,c] of Object.entries(catalog()))for(const r of records(m))add(r.title,c.name+' · '+r.status+' '+(r.content||r.notes||'').slice(0,130),openAt(m,r.id))
+ if(!shortRole())for(const [i,list] of [[1,data.customers],[2,data.deals],[4,data.products]])list.forEach((r,j)=>add(r.name,pages[i]+' · '+(r.email||r.stage||''),can(['','customer','deal','','product'][i])?'edit('+i+','+j+')':'go('+i+')'))
+ return hits.length?'<article><h2>Matching records</h2>'+hits.join('')+'</article>':''
+}
+
+start()
+</script></html>
+<!--ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->

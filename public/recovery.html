@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovery · Hauzral ERP</title>
+<style>
+body{margin:0;background:#f4f7fa;color:#17304b;font:15px/1.5 system-ui}header{background:#112339;color:white;padding:20px 6%;font-weight:bold}main{max-width:1020px;margin:42px auto;padding:0 20px}button,input{padding:10px;border:1px solid #cbd7df;border-radius:7px;background:white;color:inherit;font:inherit}button{background:#087a69;color:white;cursor:pointer;border:none;margin:4px}article{background:white;border:1px solid #e0e7ef;border-radius:12px;padding:20px;margin:14px 0}code{overflow-wrap:anywhere}output{display:block;padding:12px 0;color:#834200}a{color:inherit;float:right}
+</style>
+<header>Hauzral ERP · Recovery <a href="/">Workspace</a></header><main>
+<h1>Recovery points</h1>
+<p>Hatchable project administrators only. Each check restores one snapshot to an isolated test table. It leaves operational records unchanged.</p>
+<form><input id="filterId" placeholder="Workspace ID (optional)" aria-label="Workspace ID"><button>Refresh</button></form>
+<output id="statusBox" aria-live="polite"></output>
+<div id="summary"></div><div id="items"></div>
+<script>
+const endpoint='/api/ops/recovery'
+async function call(body){
+ const r=await fetch(endpoint+(body?'':'?slug='+encodeURIComponent(filterId.value.trim())),{method:body?'POST':'GET',headers:{'Content-Type':'application/json','X-Hauzral':'1'},body:body?JSON.stringify(body):undefined,cache:'no-store'})
+ if(!r.ok||r.redirected)throw Error('Access unavailable. Sign in as a Hatchable project administrator or check service logs.')
+ return r
+}
+async function run(p,operation){
+ try{
+ statusBox.textContent='Verifying snapshot…'
+ const r=await call({slug:p.slug,revision:p.revision,operation})
+ if(operation==='check'){
+  if(!(await r.json()).restored)throw Error('Restore test failed')
+  statusBox.textContent='Isolated restore passed for '+p.slug+' revision '+p.revision
+ }else{
+  const bytes=await r.arrayBuffer()
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')
+  if(hash!==p.digest)throw Error('File verification failed. Download stopped.')
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes]));a.download=p.slug+'-'+p.revision+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+  statusBox.textContent='Verified. Protect the downloaded file and store its checksum separately.'
+ }
+ }catch(e){statusBox.textContent=e.message}
+}
+async function show(){
+ items.replaceChildren();summary.textContent='';statusBox.textContent='Loading…'
+ try{
+ const {health,points}=await (await call()).json()
+ statusBox.textContent=health?.healthy?'Latest backup check passed':'Backup status requires review'
+ summary.textContent='Last check: '+(health?.checked_at||'None')+' · Pending at check: '+(health?.pending??'Unknown')+' · Showing up to 100 most recent snapshots'
+ for(const p of points){
+ const box=document.createElement('article'),title=document.createElement('h3'),hash=document.createElement('code')
+ title.textContent=p.slug+' · Revision '+p.revision
+ hash.textContent='SHA-256 '+p.digest
+ box.append(title,p.verified_at+' · '+p.bytes+' bytes',document.createElement('br'),hash,document.createElement('br'))
+ for(const [op,label] of [['check','Test restore'],['download','Download verified copy']]){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>run(p,op);box.append(b)}
+ items.append(box)}
+ }catch(e){statusBox.textContent=e.message}
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();show()};show()
+</script></main></html>
