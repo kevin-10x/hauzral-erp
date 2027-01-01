@@ -116,20 +116,22 @@ if(n===7)info='<p>Enter the member’s exact sign-in email. Share the workspace 
 if(n===4)info='<p>Confirm rates with your local adviser. Non-taxable categories use 0%.</p>'
 if(n===5){
 info='<p>'+safe(o.customer)+' · '+o.date+'</p><p>'+safe(o.product)+' × '+o.qty+' · '+money(total(o))+'</p><p>Received '+money(o.paid)+' · '+(o.void?'Void':'Due '+money(due))+'</p>'
-info+='<p>'+o.category+' · '+o.rate/100+'% · Tax '+money(o.tax)+'</p><p>Record only independently verified payments. This form does not collect funds.</p>'
+info+='<p>'+o.category+' · '+o.rate/100+'% · Tax '+money(o.tax)+'</p><p>Manual receipt only: independently confirm the payment in your own till or bank records before recording. This form neither sends an M-Pesa prompt nor collects money.</p>'
 ok=can('receipt')&&due>0&&!o.void&&(!o.gateway||['Failed','Reversed'].includes(o.gateway.state))&&(!o.fiscal||o.fiscal.state==='Accepted')}
 if((n===2||n===3)&&!opts.client.length||n===3&&!opts.item.length){ok=false;info='<p>Add a customer'+(n===3?' and a product':'')+' first.</p>'}
 modal.innerHTML='<form><h2>'+(n===5?'Invoice INV-'+o.id:n===9?'Change password':(i<0?'New ':'Edit ')+a)+'</h2>'+info+(ok?fields.map(k=>{
 let v=k==='rate'?(o.rate||0)/100:k==='amount'&&n===5?due/100:['value','price'].includes(k)&&o.id?o[k]/100:o[k]??(k==='qty'?1:k==='role'?'Viewer':'')
 let type=['qty','stock','amount','value','price'].includes(k)?'number':['password','current'].includes(k)?'password':k==='email'?'email':'text'
-return '<label>'+({client:'Customer',item:'Product',qty:'Quantity',price:'Tax-inclusive unit price',category:'Tax treatment',rate:'Sales tax or VAT (%)',reference:'Provider reference (mobile money)',active:'Access',current:'Current password',password:n===7&&i>=0?'Reset password (optional)':'New password (12+ characters)',amount:n===5?'Payment amount':'Amount'}[k]||k[0].toUpperCase()+k.slice(1))+(opts[k]?'<select name="'+k+'">'+opts[k].map(([id,s])=>'<option value="'+id+'" '+(v===id?'selected':'')+'>'+safe(s)+'</option>').join('')+'</select>':'<input name="'+k+'" value="'+safe(v)+'" type="'+type+'" '+(k==='reference'?'':'required')+' min="0" step="'+(['qty','stock'].includes(k)?1:.01)+'">')+'</label>'}).join(''):'')+'<p id=summary></p><output></output><div class=row><button type=button onclick="modal.close()">Close</button>'+(ok?(n===5&&!o.paid&&!o.fiscal?'<button type=button id=voidBtn>Void invoice</button>':'')+'<button class=primary>'+(n===5?'Record payment':n===3?'Issue invoice':'Save')+'</button>':'')+'</div></form>'
+return '<label>'+({client:'Customer',item:'Product',qty:'Quantity',price:'Tax-inclusive unit price',category:'Tax treatment',rate:'Sales tax or VAT (%)',reference:'Provider reference (mobile money)',active:'Access',current:'Current password',password:n===7&&i>=0?'Reset password (optional)':'New password (12+ characters)',amount:n===5?'Payment amount':'Amount'}[k]||k[0].toUpperCase()+k.slice(1))+(opts[k]?'<select name="'+k+'">'+opts[k].map(([id,s])=>'<option value="'+id+'" '+(v===id?'selected':'')+'>'+safe(s)+'</option>').join('')+'</select>':'<input name="'+k+'" value="'+safe(v)+'" type="'+type+'" '+(k==='reference'?'':'required')+' min="0" step="'+(['qty','stock'].includes(k)?1:.01)+'">')+'</label>'}).join(''):'')+'<p id=summary></p><output></output><div class=row><button type=button onclick="modal.close()">Close</button>'+(ok?(n===5&&!o.paid&&!o.fiscal?'<button type=button id=voidBtn>Void invoice</button>':'')+'<button class=primary>'+(n===5?'Record verified external receipt':n===3?'Issue invoice':'Save')+'</button>':'')+'</div></form>'
 let f=modal.querySelector('form'),revision=data.revision,nonce=crypto.getRandomValues(new Uint32Array(4)).join('-')
 function product(){return data.products.find(p=>p.id===+f.elements.namedItem('item').value)}
 if(n===7&&i>=0)f.elements.email.readOnly=true
+if(n===5&&ok){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.id='outsideConfirmed';l.append(c,document.createTextNode('I independently confirmed this payment in our till or bank records.'));f.querySelector('#summary').before(l)}
 if(n===3&&ok){f.oninput=()=>summary.textContent='Total '+money(product().price*f.elements.qty.value);f.oninput()}
 async function submit(action){
 let body={...Object.fromEntries(new FormData(f)),id:o.id,revision,workspace:data.company.slug,actor:data.me.id,nonce}
 if(n===3)body.productVersion=product().version
+if(n===5&&action==='receipt')body.externalConfirmed=!!f.querySelector('#outsideConfirmed')?.checked
 f.querySelectorAll('button').forEach(b=>b.disabled=true)
 try{await api(action,body);modal.close();offset=0;await refresh()}catch(err){f.querySelector('output').textContent=err.message;f.querySelectorAll('button').forEach(b=>b.disabled=false)}}
 f.onsubmit=e=>{e.preventDefault();if(ok)submit(a)}
@@ -157,23 +159,11 @@ function sandboxControls(o){
    }catch(e){out.textContent=e.message+' Close and refresh before retrying.';modal.querySelectorAll('button').forEach(b=>b.disabled=false)}
   }
  }
- title('Pesapal · Sandbox')
+ title('Merchant payments · not connected')
+ label('No live M-Pesa, card or payment prompt is sent by ERP. Record only independently verified external receipts. The Hauzral ERP subscription is separate from customer payments.')
  if(g){
-  label(g.state+' · '+money(g.amount)+' · '+g.ref)
-  if(g.tracking)label('Tracking '+g.tracking)
-  if(g.confirmation)label(g.method+' · '+g.confirmation)
-  if(g.checked)label('Last check '+g.checked)
-  if(g.state==='Waiting'&&g.link?.startsWith('https://cybqa.pesapal.com/')){
-   const a=document.createElement('a');a.href=g.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open Pesapal test checkout ↗';el.append(a,document.createElement('br'))
-  }
-  if(g.lastError)label('Last status request failed. Check again before accepting another payment.')
-  if(['Starting','Unknown'].includes(g.state))action('Retry same checkout','pesapal','retry')
-  if(can('user')&&['Starting','Unknown'].includes(g.state))action('Recover tracking ID','pesapal','recover',()=>{const tracking=prompt('Tracking ID verified in Pesapal');return tracking?{tracking}:null})
-  if(g.tracking)action('Verify payment','pesapal','verify')
- }
- if(!o.void&&o.paid<total(o)&&(!g||['Reversed','Failed'].includes(g.state))){
-  if(can('user')&&!data.ipnId)action('Register IPN','pesapal','register')
-  action('Create test checkout','pesapal','start')
+  label('Historic sandbox reference '+g.ref+' · '+g.state+' · '+money(g.amount))
+  label('Sandbox records are not evidence of actual funds; ask an administrator to reconcile existing records before reporting or collecting again.')
  }
  title('KRA eTIMS · OSCU sandbox')
  if(f){

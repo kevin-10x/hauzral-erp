@@ -38,7 +38,7 @@ let stale=auth()
 await save('order',{item:1,client:1,qty:1})
 await api('order',{...stale,item:1,client:1,qty:1},409)
 await save('void',{id:56})
-let receipt={id:55,method:'M-Pesa',reference:'TEST123',amount:'10'}
+let receipt={id:55,method:'M-Pesa',externalConfirmed:true,reference:'TEST123',amount:'10'}
 await save('receipt',receipt)
 await api('receipt',{...auth(),...receipt},409)
 assert.equal((await api('state')).stats.balances['Mobile money'],1000)
