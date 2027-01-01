@@ -68,6 +68,7 @@ side.innerHTML=brand+'<div style="padding:4px 12px;overflow-wrap:anywhere">'+saf
 const company=side.querySelector('strong+div')
 if(shortRole())side.querySelectorAll(':scope > button,:scope > small').forEach(b=>b.remove())
 company.insertAdjacentHTML('afterend',suiteNavigation())
+if(can('user'))company.insertAdjacentHTML('afterend','<button onclick="location.assign(\'/billing.html\')">SaaS billing · Test mode</button>')
 side.scrollTop=lastScroll
 if(page===-1||shortRole()){renderWork();return}
 let n=page||3,k=['','customer','deal','order','product','','expense','user'][n]

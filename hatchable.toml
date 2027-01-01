@@ -24,3 +24,8 @@ schedule = "35 * * * *"
 name="WEBRTC_ICE"
 description="Optional array of WebRTC ICE servers. Use expiring TURN credentials, never a permanent secret."
 required=false
+
+[[secret]]
+name = "PAYSTACK_SAAS_SANDBOX"
+description = "Optional test-only Paystack JSON (mode, test secret, allowed synthetic workspace, testEmail, KES minor-unit amount); see PAYSTACK.md."
+required = false
