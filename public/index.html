@@ -69,6 +69,7 @@ const company=side.querySelector('strong+div')
 if(shortRole())side.querySelectorAll(':scope > button,:scope > small').forEach(b=>b.remove())
 company.insertAdjacentHTML('afterend',suiteNavigation())
 if(can('user'))company.insertAdjacentHTML('afterend','<button onclick="location.assign(\'/billing.html\')">SaaS billing · Test mode</button>')
+if(can('user'))company.insertAdjacentHTML('afterend','<button onclick="location.assign(\'/central-billing.html\')">Central billing · Test integration</button>')
 side.scrollTop=lastScroll
 if(page===-1||shortRole()){renderWork();return}
 let n=page||3,k=['','customer','deal','order','product','','expense','user'][n]
