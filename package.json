@@ -1,1 +1,1 @@
-{"private":true,"type":"module","devDependencies":{"@electric-sql/pglite":"0.6.4"},"scripts":{"test":"node testing/suite.mjs && node testing/book.mjs && node testing/production.mjs && node testing/integration.mjs && node testing/load.mjs && node testing/paystack.mjs"}}
+{"private":true,"type":"module","devDependencies":{"@electric-sql/pglite":"0.6.4"},"scripts":{"test":"node testing/suite.mjs && node testing/book.mjs && node testing/production.mjs && node testing/integration.mjs && node testing/load.mjs && node testing/paystack.mjs && node testing/paystack-ui.mjs"}}

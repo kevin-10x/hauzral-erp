@@ -23,3 +23,9 @@ Source references:
 - https://support.paystack.com/en/articles/2128322
 
 Run `npm ci && npm test` (local PGlite and mocked provider only). Host deployment, actual Paystack test account settings, signing format and an end-to-end sandbox checkout still require staging verification.
+
+## Kenyan checkout reliability
+
+The mobile-first billing page uses KSh with two decimal places and displays verification timestamps in East Africa Time. M-Pesa users manually initiate their next payment; M-Pesa does not auto-renew. Hosted checkout displays channels enabled by the Kenya Paystack account. No claim of working M-Pesa until the provider sandbox has verified it. The single-pass sandbox is deliberately not recurring production billing.
+
+If connectivity drops, use Check status / retry, or reopen the same workspace before returning to billing. The database remembers the original payment reference, amount and hosted URL. Verify after any payment submission; if the reference is pending and a checkout URL was lost, leave it held for operator/provider reconciliation. Never reset an uncertain reference or grant a pass from a client redirect. Verified receipt, expiry and payment state come from a single database snapshot; duplicate verify does not extend a pass. A closed/expired test pass retains its reference without allowing a second sandbox charge.

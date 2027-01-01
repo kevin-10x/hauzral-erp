@@ -1,35 +1,72 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
 <title>Hauzral ERP · Billing sandbox</title>
 <style>
-*{box-sizing:border-box}body{font:16px system-ui,sans-serif;background:#f5f7fa;color:#172439;line-height:1.5;margin:0}main{max-width:720px;margin:48px auto;padding:24px}article{padding:28px;background:white;border:1px solid #d8e3ea;border-radius:16px}a{color:#0b685e}h1{font-size:30px;margin:16px 0}.tag{color:#865400;background:#fff3d5;padding:5px 10px;border-radius:20px;font-weight:600}button{background:#097d6e;border:0;border-radius:8px;padding:12px 18px;color:white;font-size:16px;cursor:pointer;margin:6px 6px 6px 0}button:disabled{opacity:.5;cursor:not-allowed}output{display:block;margin:15px 0;white-space:pre-wrap}p{color:#45576a}.small{font-size:13px}
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;background:#f5f7fa;color:#172439;line-height:1.5;margin:0}main{max-width:720px;margin:32px auto;padding:16px}article{padding:clamp(16px,4vw,28px);background:white;border:1px solid #d8e3ea;border-radius:16px}a{color:#085e54}h1{font-size:clamp(24px,5vw,30px);margin:16px 0}.tag{display:inline-block;color:#765000;background:#fff3d5;padding:5px 10px;border-radius:20px;font-weight:600}button{min-height:48px;background:#076b5e;border:1px solid #076b5e;border-radius:8px;padding:12px 18px;color:white;font:600 16px system-ui;cursor:pointer}button.secondary{background:white;color:#075c52}button:disabled{background:#dde4e8;border-color:#dde4e8;color:#465460;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:3px solid #1d69a6;outline-offset:3px}.buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}output{display:block;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}p{color:#45576a}.small{font-size:14px}#reference{overflow-wrap:anywhere;background:#e9f2f1;border-radius:8px;padding:12px}#reference[hidden]{display:none}#price{font-weight:700}a.back{display:inline-flex;align-items:center;min-height:44px}.info{border-left:3px solid #0c8574;padding:8px 12px;background:#f1f8f6}
 </style>
-<main><a href="/">← Return to ERP workspace</a><article><span class="tag">TEST MODE ONLY</span><h1>Hauzral ERP SaaS billing</h1><p>Practice purchasing a 30-day access pass to Hauzral ERP, with Paystack hosted checkout. No real funds, automatic renewals, customer invoice payments, or production access.</p>
-<p id="price">Checking sandbox configuration…</p><button id="start" disabled>Start test checkout</button><button id="verify" disabled>Verify test payment</button><output id="message" role="status" aria-live="polite"></output><p class="small">Use the designated fictional workspace and Paystack test payment details only. Do not enter a real payment card or customer details.</p></article></main>
+<main><a class="back" href="/">← Return to ERP workspace</a><article aria-labelledby="heading"><span class="tag">TEST MODE ONLY</span><h1 id="heading">Hauzral ERP SaaS billing</h1>
+<p>One simulated 30-day access pass. Payment is made on Paystack's hosted checkout, separately from your customers' sales. No real funds or live access.</p>
+<p class="info">Kenyan payments: if available in your Paystack test checkout, choose M-Pesa or card. M-Pesa payments are manual, not automatically renewed. This sandbox supports one test pass only.</p>
+<p id="price">Checking sandbox configuration…</p>
+<div class="buttons"><button id="check" class="secondary">Check status / retry</button><button id="verify" disabled>Verify test payment</button><button id="start" disabled>Start test checkout</button></div>
+<output id="message" role="status" aria-live="polite" aria-atomic="true">Loading billing status…</output>
+<div id="reference" hidden><b>Transaction reference</b><br><span id="referenceValue"></span><br><span class="small">Keep this reference. If your network drops, sign back into the same workspace and check status. Never pay twice.</span></div>
+<p class="small">Use the designated fictional workspace and official Paystack test payment details only. Never enter a real payment card, real M-Pesa number, PIN or customer details in this sandbox.</p>
+<noscript><p>Enable JavaScript to check the server-confirmed test status. No payment is confirmed on this page without a server response.</p></noscript>
+</article></main>
 <script>
-const slug=sessionStorage.htid||'', price=document.querySelector('#price'),start=document.querySelector('#start'),verify=document.querySelector('#verify'),message=document.querySelector('#message')
-let pending=null,enabled=false,busy=false
+const slug=sessionStorage.htid||'',price=document.querySelector('#price'),start=document.querySelector('#start'),verify=document.querySelector('#verify'),check=document.querySelector('#check'),message=document.querySelector('#message'),referenceBox=document.querySelector('#reference'),referenceValue=document.querySelector('#referenceValue')
+const ksh=n=>'KSh '+new Intl.NumberFormat('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)/100)
+const eat=s=>new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'medium',timeStyle:'short'}).format(new Date(s))+' EAT'
+let pending=null,busy=false,known=false,last=null
+function controls(){
+ check.disabled=busy
+ start.disabled=busy||!known||!last?.enabled||last.completed||!!pending&&!pending.checkoutUrl
+ verify.disabled=busy||!known||!last?.enabled||!pending
+ start.textContent=pending?'Resume same test checkout':'Start test checkout'
+}
+function show(x){
+ known=true;last=x;pending=x.pending
+ const value=x.receipt?.amount??pending?.amount??x.amount
+ price.textContent=value!=null?'Test pass · '+ksh(value)+' (KES)':'Sandbox disabled for this workspace.'
+ const ref=x.receipt?.reference??pending?.reference
+ referenceBox.hidden=!ref;referenceValue.textContent=ref||''
+ if(x.completed&&x.receipt){
+  message.textContent=x.active?'TEST payment verified: '+ksh(x.receipt.amount)+'.\nTest access expires '+eat(x.paidUntil)+'. No live access granted.':'TEST payment verified, but the test pass expired '+eat(x.paidUntil)+'. No live access granted.'
+ }else if(x.completed){
+  message.textContent='A test pass was previously verified. Check status again if its receipt is missing. No live access granted.'
+ }else if(pending){
+  message.textContent=(x.verification==='pending'?'Paystack has not verified this payment as successful yet.':'Test payment is pending.')+'\n'+(x.enabled?'If you already submitted payment, select Verify and wait for confirmation. Do not pay twice.':'Test billing is disabled. Ask the owner to restore sandbox configuration and verify before paying again.')+(pending.checkoutUrl?' Resume only if you did not complete payment.':' Checkout link was not received; keep this reference and ask the owner to reconcile in Paystack test mode. Do not start another payment.')
+ }else{
+  message.textContent=x.enabled?'No test payment has been made.':'Test billing is disabled for this workspace. Ask the owner to configure it.'
+ }
+}
 async function call(action,reference){
- if(busy)return;busy=true;start.disabled=verify.disabled=true
+ if(busy)return
+ if(!slug){known=false;message.textContent='Open ERP, sign in and choose the same fictional workspace first. Then return to billing and check status.';controls();return}
+ busy=true;controls()
+ message.textContent='Checking server…'
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000)
  try{
-  if(!slug)throw Error('Open your ERP workspace first.')
-  const response=await fetch('/api/billing/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Hauzral':'1'},body:JSON.stringify({slug,action,reference})})
+  const response=await fetch('/api/billing/checkout',{method:'POST',headers:{'Content-Type':'application/json','X-Hauzral':'1'},body:JSON.stringify({slug,action,reference}),signal:controller.signal,cache:'no-store'})
   if(response.status===401||response.redirected)throw Error('Return to ERP and sign in again.')
-  const x=await response.json();if(!response.ok)throw Error(x.error||'Billing unavailable')
-  enabled=x.enabled;pending=x.pending
-  price.textContent=enabled?'Test pass · KES '+(Number(x.amount)/100).toFixed(2):'Sandbox disabled for this workspace.'
-  start.textContent=pending?'Resume test checkout':'Start test checkout'
-  message.textContent=x.completed?'Verified TEST access through '+new Date(x.paidUntil).toLocaleString()+'. No live access granted.':pending?'Awaiting test verification. Reference: '+pending.reference:enabled?'No test payment has been made.':'Ask the owner to configure the sandbox.'
-  if(action==='start'&&pending?.checkoutUrl){
+  const x=await response.json()
+  if(!response.ok)throw Error(x.error||'Billing unavailable')
+  if(x.mode!=='test')throw Error('Unexpected billing mode. No payment started.')
+  show(x)
+  if(action==='start'&&x.enabled&&pending?.checkoutUrl){
    const u=new URL(pending.checkoutUrl)
    if(u.protocol==='https:'&&u.hostname==='checkout.paystack.com'&&!u.username&&!u.password&&!u.port)location.assign(u.href)
   }
-  start.disabled=!enabled||x.completed||!!pending&&!pending.checkoutUrl
-  verify.disabled=!enabled||!pending
- }catch(e){message.textContent=e.message+' Refresh to check the existing transaction. No payment is presumed successful.'}
- finally{busy=false}
+ }catch(e){
+  known=false
+  const reason=e.name==='AbortError'||e instanceof TypeError?'Connection interrupted.':e.message
+  message.textContent=reason+' Select Check status / retry to recover the existing reference. Do not start another payment or assume payment succeeded.'
+ }finally{clearTimeout(timer);busy=false;controls()}
 }
-start.onclick=()=>call('start');verify.onclick=()=>call('verify',pending?.reference)
+check.onclick=()=>call('status')
+start.onclick=()=>{if(!pending||confirm('Resume only if you did not complete payment. If you already paid, select Verify instead.'))call('start')}
+verify.onclick=()=>call('verify',pending?.reference)
 const callbackRef=new URLSearchParams(location.search).get('reference')
 if(callbackRef&&/^hauzral-erp-[a-f0-9-]{36}$/.test(callbackRef)){history.replaceState(null,'','/billing.html');call('verify',callbackRef)}else call('status')
 </script></html>

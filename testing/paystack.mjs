@@ -48,19 +48,22 @@ for(const mismatch of [{amount:1},{currency:'USD'},{domain:'live'},{reference:'w
  verified={...baseline,...mismatch};await call('verify',409,{reference:ref})
  assert.equal((await db.query('SELECT count(*)::int count FROM ht_saas_test_access')).rows[0].count,0)
 }
-verified={...baseline,status:'pending'};assert.equal((await call('verify',200,{reference:ref})).active,false)
+verified={...baseline,status:'pending'};{const pending=await call('verify',200,{reference:ref});assert.equal(pending.active,false);assert.equal(pending.verification,'pending');assert.equal(pending.receipt,null)}
 const event=JSON.stringify({event:'charge.success',data:{reference:ref}})
 const sign=x=>createHmac('sha512',cfg.key).update(x).digest('hex')
 await run(webhook,{headers:{'x-paystack-signature':sign(event)},rawBody:event+' '},401)
 verified=baseline
 await run(webhook,{headers:{'x-paystack-signature':sign(event)},rawBody:event},200)
-const status=await call('verify',200,{reference:ref});assert.equal(status.active,true)
+const status=await call('verify',200,{reference:ref});assert.equal(status.active,true);assert.equal(status.receipt.reference,ref);assert.equal(status.receipt.currency,'KES');assert.equal(status.receipt.amount,10000);assert.equal(status.verification,'confirmed')
 await run(webhook,{headers:{'x-paystack-signature':sign(event)},rawBody:event},200)
-assert.equal((await call('verify',200,{reference:ref})).paidUntil,status.paidUntil)
+assert.equal((await call('verify',200,{reference:ref})).paidUntil,status.paidUntil);assert.deepEqual((await call('status')).receipt,status.receipt)
 assert.equal((await call('start')).active,true)
 assert.deepEqual((await db.query('SELECT count(*)::int count FROM ht_saas_test_payments')).rows[0].count,1)
 assert.equal((await db.query('SELECT count(*)::int count FROM ht_saas_test_access')).rows[0].count,1)
 assert.deepEqual((await db.query('SELECT book FROM businesses WHERE slug=$1',[slug])).rows[0].book,book)
+await db.query("UPDATE ht_saas_test_access SET paid_until=now()-interval '1 day' WHERE slug=$1",[slug])
+const expired=await call('status');assert.equal(expired.active,false);assert.equal(expired.completed,true);assert.deepEqual(expired.receipt,status.receipt)
+await db.query("DELETE FROM ht_limits WHERE subject='saas-paystack:owner'")
 setting={...cfg,workspace:'other-workspace'};lose=true
 await call('start',502,{slug:'other-workspace'})
 const previousRequests=requests
