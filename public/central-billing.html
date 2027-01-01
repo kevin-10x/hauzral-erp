@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>ERP · Central test billing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#172439;font:16px/1.5 system-ui,sans-serif}main{max-width:640px;margin:16px auto;padding:16px}article{background:white;border:1px solid #dce3e8;border-radius:16px;padding:16px}a{display:inline-flex;min-height:44px;align-items:center;color:#085e54}h1{font-size:clamp(24px,6vw,30px);margin:0 0 12px}.tag{display:inline-block;background:#fff0d2;color:#774b00;padding:5px 8px;font-weight:700;border-radius:8px}button{font:600 16px system-ui;min-height:48px;padding:8px 12px;border-radius:8px;color:white;background:#075f55;border:1px solid #075f55}button:disabled{color:#465460;background:#dbe3e7;border-color:#dbe3e7}button:focus-visible{outline:3px solid #1d69a6;outline-offset:2px}.buttons{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}.small{font-size:14px;color:#495969}
+</style><main><a href="/">← Return to ERP workspace</a><article><span class="tag">TEST ONLY · CENTRAL INTEGRATION</span><h1>Hauzral ERP central billing</h1><p>Private test of KSh 2,000 per 30 days. M-Pesa is a manual renewal, not automatic. Any payment OTP, PIN or other authorization is entered only inside Paystack. No real funds or live access. This is separate from ERP sales and the existing direct sandbox.</p>
+<p id="price">Loading test status…</p><div class="buttons"><button id="check">Check status / retry</button><button id="verify" disabled>Verify test payment</button><button id="mobile" disabled>M-Pesa test checkout</button><button id="card" disabled>Card test checkout</button><button id="popup" hidden disabled>Open same test Popup</button><button id="resume" hidden disabled>Use same hosted checkout</button></div>
+<output id="message" role="status" aria-live="polite" aria-atomic="true"></output><p class="small">If your connection drops, sign back into the same fictional ERP workspace and check the stored reference. Never pay twice. Use only official test payment details, never a real phone number, card, PIN, OTP or customer data.</p><noscript>JavaScript is needed to check server-verified status.</noscript></article></main>
+<script type="module">
+import {openExistingPopup,redirectExistingIntent} from '/central-popup.js'
+const slug=sessionStorage.htid||'',by=id=>document.getElementById(id),price=by('price'),check=by('check'),verify=by('verify'),mobile=by('mobile'),card=by('card'),resume=by('resume'),popup=by('popup'),message=by('message')
+const ksh=n=>'KSh '+new Intl.NumberFormat('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n/100)
+const eat=s=>new Intl.DateTimeFormat('en-KE',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Nairobi'}).format(new Date(s))+' EAT'
+let state=null,busy=false,known=false
+function controls(){
+ const pending=state?.pending,ready=known&&state?.enabled
+ check.disabled=busy
+ verify.disabled=busy||!ready||!pending
+ mobile.disabled=card.disabled=busy||!ready||!!pending||!!state?.testPass?.active
+ popup.hidden=!pending?.popupAvailable
+ popup.disabled=busy||!ready||!pending?.ownerMayResume||!pending?.popupAvailable
+ resume.hidden=!pending?.ownerMayResume||!pending?.checkoutUrl
+ resume.disabled=busy||!ready||!pending?.ownerMayResume||!pending?.checkoutUrl
+}
+async function launchPopup(pending){
+ const result=await openExistingPopup(pending,{onHint:hint=>{
+  if(hint.kind==='sdk-error-check-status')message.textContent='Popup unavailable or interrupted. Verify this same reference first; use the hosted fallback only if you have not paid.'
+ }})
+ message.textContent=result.opened?'Paystack test Popup opened for '+pending.reference+'. Complete any authorization only inside Paystack, then choose Verify test payment. Do not pay twice.':'Popup unavailable. Check status or verify this reference first. '+(result.fallbackAvailable?'Use the same hosted checkout only if you have not paid.':'Keep the reference and ask for reconciliation; never start another payment.')
+}
+function show(x){
+ state=x;known=true
+ price.textContent=x.enabled?'Test pass · '+ksh(x.pending?.amountMinor??x.receipt?.amountMinor??x.amountMinor):'Central test billing is disabled'
+ if(!x.enabled){message.textContent='Ask the owner to configure this fictional workspace. No payment can be started.';return}
+ if(x.pending){
+  message.textContent='Test payment pending. Reference: '+x.pending.reference+'\nVerify first if you submitted payment. '+(!x.pending.ownerMayResume?'Only the initiating administrator can resume this session.':x.pending.popupAvailable?'Open the same Paystack Popup, or use the same hosted checkout only if you have not paid.':x.pending.checkoutUrl?'Popup unavailable; hosted fallback only if you have not paid.':'Checkout link unavailable. Keep the reference and ask the owner to reconcile it; never start another payment.')
+ }else if(x.receipt){
+  message.textContent='Verified TEST receipt: '+ksh(x.receipt.amountMinor)+' · '+x.receipt.reference+'\n'+(x.testPass.active?'Test access expires ':'Test pass expired ')+eat(x.testPass.expiresAt)+'. No live access granted.'
+ }else message.textContent='No test payment yet. Choose a test payment method.'
+}
+async function call(action,extra={}){
+ if(busy)return
+ if(!slug){message.textContent='Sign in to the same ERP workspace before checking billing.';return}
+ busy=true;controls();message.textContent='Checking central server…'
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),22000)
+ try{
+  const response=await fetch('/api/billing/central',{method:'POST',headers:{'Content-Type':'application/json','X-Hauzral':'1'},body:JSON.stringify({slug,action,...extra}),signal:controller.signal,cache:'no-store'})
+  if(response.redirected||response.status===401)throw Error('Return to ERP and sign in again')
+  const x=await response.json();if(!response.ok)throw Error(x.error||'Central billing unavailable')
+  if(x.mode!=='test'||x.product!=='erp'||x.productionEntitlement!==false)throw Error('Unexpected billing response')
+  show(x)
+  if(action==='checkout'&&x.pending?.popupAvailable&&confirm('Open this same test payment only if you have not already submitted it.'))await launchPopup(x.pending)
+ }catch(e){known=false;message.textContent='Connection or billing status uncertain. Select Check status / retry to recover the existing reference; do not start another payment.'}
+ finally{clearTimeout(timer);busy=false;controls()}
+}
+const idKey='ht-central-idem-'+slug
+function start(channel){
+ let previous
+ try{previous=JSON.parse(sessionStorage.getItem(idKey)||'null')}catch{}
+ if(state?.pending||!known)return
+ if(state?.receipt&&previous?.receipt!==state.receipt.reference)previous=null
+ const value=previous?.channel===channel?previous:{key:crypto.randomUUID(),channel,receipt:state?.receipt?.reference||null}
+ sessionStorage.setItem(idKey,JSON.stringify(value))
+ call('checkout',{channel,idempotencyKey:value.key})
+}
+check.onclick=()=>call('status');verify.onclick=()=>call('verify',{reference:state?.pending?.reference});mobile.onclick=()=>start('mobile_money');card.onclick=()=>start('card')
+popup.onclick=async()=>{if(busy||!known||!state?.pending?.popupAvailable||!confirm('Open only if the previous Popup is closed and you have not already paid.'))return;busy=true;controls();try{await launchPopup(state.pending)}finally{busy=false;controls()}}
+resume.onclick=()=>redirectExistingIntent(state?.pending,{confirmNotPaid:()=>confirm('Use this same hosted checkout only if the Popup is closed and you have not already paid. Otherwise Verify first.')})
+controls();call('status')
+</script></html>

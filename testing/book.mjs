@@ -14,7 +14,7 @@ for(let [country,currency] of Object.entries(countries)){
  save('void',{id:1})
  assert.equal(book.products[0].stock,3)
  save('order',{item:1,client:1,qty:2})
- let r={id:2,method:'M-Pesa',amount:'100',reference:'TESTREF'}
+ let r={id:2,method:'M-Pesa',externalConfirmed:true,amount:'100',reference:'TESTREF'}
  save('receipt',r)
  assert.throws(()=>save('receipt',r))
  assert.throws(()=>save('receipt',{...r,reference:'SECOND',amount:'133'}))

@@ -67,7 +67,8 @@ export default async function(req,res){
    change(book,member,b,check,mutate,row.counters)
    return res.json(await persist(row))
   }
-  if(['pesapal','oscu'].includes(a)){
+  if(a==='pesapal')return res.status(503).json({error:'Merchant payment gateway disabled. No M-Pesa prompt or payment request was sent.'})
+  if(a==='oscu'){
    check(await limit('sandbox:'+uid,20,60),'Sandbox request limit reached')
    return res.json(await integrate(row,a,b,visible.me))
   }

@@ -80,32 +80,15 @@ await call('customer',{name:'Buyer',email:'buyer@example.com',phone:'000'})
 const order=()=>call('order',{item:1,qty:1,client:1})
 await order()
 const pay=(step,expected=200)=>call('pesapal',{id:1,step},expected)
-keys.PESAPAL_SANDBOX.workspace='wrong'
-await pay('register',409);keys.PESAPAL_SANDBOX.workspace=slug
-await pay('register');await pay('start');assert.equal(state.orders[0].gateway.state,'Unknown');await pay('retry');await pay('start',409)
-assert.equal(requests,2)
-await call('void',{id:1},409)
-assert.equal(await fire(crypto.randomUUID()),400)
-status={status:'500',status_code:0,error:{message:'Pending Payment'}}
-assert.equal(await fire(),200);await call('state')
-assert.equal(state.orders[0].paid,0)
-const success={status:'200',status_code:1,payment_status_description:'Completed',order_tracking_id:t,merchant_reference:ref,amount:116,currency:'KES',confirmation_code:'DEMO1',payment_method:'M-PESA'}
-for(const mismatch of [{amount:117},{currency:'USD'},{merchant_reference:'wrong'},{order_tracking_id:'bad'},{payment_method:'Visa'},{confirmation_code:''}])assert.equal(pesapal.assess(state.orders[0].gateway,{...success,...mismatch}),'Review')
-assert.equal(pesapal.assess(state.orders[0].gateway,{...success,status_code:2}),'Failed')
-status={...success,amount:117}
-await pay('verify');assert.equal(state.orders[0].gateway.state,'Review');assert.equal(state.orders[0].paid,0)
-status=success
-await db.query("DELETE FROM ht_limits WHERE subject LIKE 'verify:%'")
-assert.equal(await fire(),200);await call('state')
-assert.equal(state.orders[0].paid,11600)
-await pay('verify');assert.equal(state.receipts.length,1);assert.equal(state.stats.balances.Receivables,0)
-status={...success,status_code:3,payment_status_description:'Reversed'}
-await db.query("UPDATE ht_history SET data=jsonb_set(data,'{gateway,due}',to_jsonb('2020-01-01'::text)) WHERE kind='orders'")
-assert.deepEqual(await bridge.sweep(),{checked:1,errors:0})
-await call('state')
-await pay('verify')
-assert.equal(state.orders[0].paid,0);assert.equal(state.receipts.length,2);assert.equal(state.stats.balances['Mobile money'],0)
-console.log('Passed checkout, duplicate submission, callback, invalid notification, mismatch, completion, replay and scheduled reversal.')
+// A configured sandbox can NEVER mark an ordinary merchant invoice as paid.
+for(const step of ['register','start','retry','recover','verify'])await pay(step,503)
+assert.equal(requests,0);assert.equal(state.orders[0].paid,0);assert.equal(state.receipts.length,0);assert.equal(state.orders[0].gateway,undefined)
+assert.equal(await fire(crypto.randomUUID(),'HT000000000000000000000000'),400)
+assert.deepEqual(await bridge.sweep(),{checked:0,errors:0,disabled:true})
+assert.equal(requests,0)
+await call('receipt',{id:1,method:'M-Pesa',reference:'FICTIONAL001',amount:'116'},409)
+assert.equal(state.orders[0].paid,0);assert.equal(state.receipts.length,0)
+console.log('Merchant sandbox start, retry, verify, IPN and reconciliation are disabled; zero provider calls or receipts.')
 const kra=(step,id=1,expected=200)=>call('oscu',{step,id,reason:'02'},expected)
 await kra('begin');assert.equal(state.orders[0].fiscal.stage,'sale')
 await call('void',{id:1},409)
